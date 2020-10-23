@@ -19,9 +19,7 @@ and that these answers can be found in one of three places:
 * The proof readme file.
 
 The best practices for writing a proof are described
-in the section [How to Write a CBMC Proof](PROOF-WRITING.md)
-of the [training material](README.md)
-in this [starter kit](../README.md).
+in [Write a good proof](Write-a-good-proof).
 Reviewers should keep these best practices in mind when reading a proof.
 We recommend that any deviations from best practices be explained in the
 readme file.
