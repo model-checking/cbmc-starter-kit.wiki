@@ -1,5 +1,5 @@
 * [Install CBMC](Install-CBMC)
-* [Set up your repository](Set-up-your-repository)
+* [Install CBMC starter kit](Install-CBMC-starter-kit)
 * [Plan your proof](Plan-your-proof)
 * [Write a good proof](Write-a-good-proof)
 * [Debug an error trace](Debug-an-error-trace)
