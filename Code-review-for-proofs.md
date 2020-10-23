@@ -125,7 +125,7 @@ Look at the report in the checks attached to the pull request.
 ## Other things to consider
 
 * Consider writing function contracts for the function under test as
-  described in [How to Write a CBMC Proof](Write-a-good-proof).
+  described in [Write a good proof](Write-a-good-proof).
   The check list above ensures that the properties (including the
   assumptions about the input) that must be true before function
   invocation are clearly stated in the proof harness. Consider adding
