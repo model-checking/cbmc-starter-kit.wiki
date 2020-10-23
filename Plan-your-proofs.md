@@ -1,13 +1,3 @@
-# CBMC Proof Planning
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents** 
-
-- [How to select what proofs to attempt, in what order](#how-to-select-what-proofs-to-attempt-in-what-order)
-- [How to get a sense of the work CBMC will involve](#how-to-get-a-sense-of-the-work-cbmc-will-involve)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
 ## How to select what proofs to attempt, in what order
