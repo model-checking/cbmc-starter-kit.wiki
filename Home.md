@@ -6,7 +6,7 @@ This is the CBMC Starter Kit, a collection of templates and training material to
 * [Write a good proof](Write-a-good-proof)
 * [Debug an error trace](Debug-an-error-trace)
 * [Code for verification](Code-for-verification)
-* [Checklist for proof writers and reviewers](Checklist-for-proof-writers-and-reviewers)
+* [Code review for proofs](Code-review-for-proofs)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 
 Many people have contributed to this work:
