@@ -1,6 +1,6 @@
 The basic principles of coding for verification are similar to those of coding for testability, with some modifications due to the nature of the SAT solver underlying CBMC.
 
-## Code Organization to Support Verification
+# Code Organization to Support Verification
 
 * Write small functions. Functions should:
   * Do exactly one thing.
