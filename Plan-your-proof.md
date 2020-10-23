@@ -8,11 +8,11 @@
    If a module includes the `.h` file of another module, it likely depends on it.
 2. Select the leaves of the graph - those modules which other modules depend upon, but which do not depend on other modules themselves.
    Typically, these include the basic data-structures and algorithms used by the rest of the codebase.
-   Which one of these you choose is a matter of style: you can use the  [guidelines for coding for verification](CODING-FOR-VERIFICATION.md) to help select modules which are likely to be good verification targets.
+   Which one of these you choose is a matter of style: you can use the  [guidelines for coding for verification](Code-for-verification) to help select modules which are likely to be good verification targets.
 3. Inside a given module, select the best initial verification target.
    This is often, but not always, one of the simpler functions.
    In particular, you are looking for a function which is both easy to verify, and will give good insight into the data-structure invariants of the data-structures used in the given module.
-   The more a function conforms to our [guidelines for coding for verification](CODING-FOR-VERIFICATION.md), the easiest it will be to verify.
+   The more a function conforms to our [guidelines for coding for verification](Code-for-verification), the easiest it will be to verify.
    In our experience, it often makes sense to start with allocation or initialization functions (which often have named that end in `_alloc()` or `_init()`.
 4. The first proof for a given module is typically the hardest.
    It typically requires the creation of an `_is_valid()` function and an `_ensure_is_allocated()` function.
@@ -30,7 +30,7 @@ This will give you a sense of
 1. How much work subsequent proofs in that module is, once the `_is_valid()` and `_ensure_is_allocated()` functions are written.
 
 Predicting precisely how hard a piece of code will be to verify can be difficult.
-In general, however, the more code conforms to our [guidelines for coding for verification](CODING-FOR-VERIFICATION.md), the easier it will be to verify.
+In general, however, the more code conforms to our [guidelines for coding for verification](Code-for-verification), the easier it will be to verify.
 We recommend trying  modules of different verification complexity to get a sense of overall expected effort.
 
 Particular features to look for are:
