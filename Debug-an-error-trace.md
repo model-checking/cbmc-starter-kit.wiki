@@ -1,9 +1,3 @@
-# Debugging CBMC issues
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents** 
-
 - [I see 12 proof failures. How do I select which one to debug?](#i-see-12-proof-failures-how-do-i-select-which-one-to-debug)
 - [How do I debug a proof failure?](#how-do-i-debug-a-proof-failure)
   - [Read the trace](#read-the-trace)
