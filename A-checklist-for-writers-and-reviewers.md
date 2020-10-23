@@ -1,4 +1,3 @@
-# A proof checklist for writers and reviewers
 
 This is a check list intended for
 
