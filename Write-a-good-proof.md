@@ -1,6 +1,3 @@
-# How to Write a CBMC Proof
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents** 
 
 - [The components of a CBMC proof](#the-components-of-a-cbmc-proof)
@@ -16,7 +13,6 @@
 - [How do I add the function contract to the function being verified?](#how-do-i-add-the-function-contract-to-the-function-being-verified)
   - [Example using function contracts](#example-using-function-contracts)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 	
 ## The components of a CBMC proof
