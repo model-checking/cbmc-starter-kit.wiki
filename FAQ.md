@@ -1,7 +1,3 @@
-#CBMC FAQ
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents** 
 
 - [How should I select the initial entry-point to verify?](#how-should-i-select-the-initial-entry-point-to-verify)
@@ -17,8 +13,6 @@
 - [I see 12 proof failures. How do I select which one to debug?](#i-see-12-proof-failures-how-do-i-select-which-one-to-debug)
 - [How do I debug a proof failure?](#how-do-i-debug-a-proof-failure)
 - [What are some examples of good CBMC proofs?](#what-are-some-examples-of-good-cbmc-proofs)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## How should I select the initial entry-point to verify?
 There are two basic approaches that we have used at AWS to verify C code using CBMC: **top down**, and **bottom up**.
