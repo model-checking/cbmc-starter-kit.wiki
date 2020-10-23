@@ -1,15 +1,3 @@
-# CBMC Coding Guidelines
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents** 
-
-- [Code Organization to Support Verification](#code-organization-to-support-verification)
-- [Improving Verification Performance](#improving-verification-performance)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-
 The basic principles of coding for verification are similar to those of coding for testability, with some modifications due to the nature of the SAT solver underlying CBMC.
 
 ## Code Organization to Support Verification
