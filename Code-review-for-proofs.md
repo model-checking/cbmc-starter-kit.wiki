@@ -66,7 +66,7 @@ documented.
 Check the following:
 
 * All nontrivial data structures have an
-  [`ensure_allocated` function](PROOF-WRITING.md#the-ensure_allocated-function)
+  [`ensure_allocated` function](Write-a-good-proof#the-ensure_allocated-function)
   as described in the training material.
 
   Feel free to use any naming scheme that makes sense for your project --- some
@@ -74,7 +74,7 @@ Check the following:
   consistent.
 
 * All nontrivial data structures have an
-  [`is_valid()` predicate](PROOF-WRITING.md#the-is_valid-function)
+  [`is_valid()` predicate](Write-a-good-proof#the-is_valid-function)
   as described in the training material for every nontrivial data structure.
 
 * All definitions of `ensure_allocated` functions and `is_valid` predicates
@@ -125,8 +125,7 @@ Look at the report in the checks attached to the pull request.
 ## Other things to consider
 
 * Consider writing function contracts for the function under test as
-  described in [How to Write a CBMC Proof](PROOF-WRITING.md)
-  of the [training material](README.md).
+  described in [How to Write a CBMC Proof](Write-a-good-proof).
   The check list above ensures that the properties (including the
   assumptions about the input) that must be true before function
   invocation are clearly stated in the proof harness. Consider adding
