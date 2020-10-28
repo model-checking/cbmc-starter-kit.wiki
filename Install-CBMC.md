@@ -1,7 +1,7 @@
 Install the basic tools:
 
-* CBMC: Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
-* CBMC viewer: Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
+* [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
+* [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
 
 Install supporting tools (we assume you already have a C compiler and Python3):
 
