@@ -5,13 +5,13 @@ Install the basic tools:
 
 Install supporting tools (we assume you already have a C compiler and Python3):
 
-* [ctags](https://sourceforge.net/projects/ctags): CBMC viewer will require exuberant ctags:
+* [ctags](https://sourceforge.net/projects/ctags): The [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc) will require exuberant ctags:
   ```
   On MacOS:   brew install ctags
   On Ubuntu:  sudo apt-get install ctags
   On Windows: Download from https://sourceforge.net/projects/ctags
   ```
-* [ninja](https://ninja-build.org/): CBMC starter kit will require ninja:
+* [ninja](https://ninja-build.org/): The [CBMC starter kit](https://github.com/awslabs/aws-templates-for-cbmc-proofs) will require ninja:
   ```
   On MacOS:   brew install ninja
   On Ubuntu:  sudo apt-get install ninja-build
