@@ -12,4 +12,5 @@ Get started writing proofs:
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 
 Help others:
+
 * [Contributors](Contributors to this project)
