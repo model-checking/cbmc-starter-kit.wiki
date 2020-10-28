@@ -13,4 +13,4 @@ Get started writing proofs:
 
 Help others:
 
-* [Contributors](Contributors to this project)
+* [Contributors](Contributors)to this project
