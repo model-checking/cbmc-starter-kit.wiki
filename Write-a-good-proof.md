@@ -193,7 +193,7 @@ void aws_array_list_get_at_ptr_harness() {
          * Line 347:
            * [trace] val != ((void*)0) check failed
    ```
-   Consult our [guide to debugging CBMC output](DEBUGGING.md) for suggestions about how to understand this output.
+   Consult our [guide to debugging CBMC output](DEBUGGING) for suggestions about how to understand this output.
 1. Constrain each input in turn until all warnings are resolved.
    See the sections on writing `_is_valid()` and `_ensure_is_allocated()` functions for details on how to do this
 1. Fix any loop-unwinding errors.

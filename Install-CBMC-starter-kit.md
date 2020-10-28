@@ -4,22 +4,22 @@ The CBMC starter kit is a collection of templates and scripts that make it easy 
 * [Set up the proof harnesses](#Set-up-the-proof-harness) for the proofs in your project.
 
 For your own convenience, to simplify these instructions, set three environment variables:
-* `SRC_DIR`: This is the root of the source tree. It can be anything, but it is typically the root of a GitHub repository.
+* `SRCDIR`: This is the root of the source tree. It can be anything, but it is typically the root of a GitHub repository.
 
   ```
-  export SRC_DIR=/usr/project
+  export SRCDIR=/usr/project
   ```
 
-* `CBMC_DIR`: This is the root of the subtree containing the CBMC proof infrastructure installed by this starter kit.  It can be anything, but it is particularly convenient if it is a directory somewhere under the source root. For example, it could be a directory along with other directories containing your unit tests.
+* `CBMC_ROOT`: This is the root of the subtree containing the CBMC proof infrastructure installed by this starter kit.  It can be anything, but it is particularly convenient if it is a directory somewhere under the source root. For example, it could be a directory along with other directories containing your unit tests.
 
   ```
-  export CBMC_DIR=${SRC_DIR}/cbmc
+  export CBMC_ROOT=${SRCDIR}/cbmc
   ```
 
-* `PROOF_DIR`: This is the root of the subtree containing the CBMC proofs themselves.  This must be the `proofs` subdirectory of `CBMC_DIR`.
+* `PROOF_ROOT`: This is the root of the subtree containing the CBMC proofs themselves.  This must be the `proofs` subdirectory of `CBMC_ROOT`.
 
   ```
-  export PROOF_DIR=${CBMC_DIR}/proofs
+  export PROOF_ROOT=${CBMC_ROOT}/proofs
   ``` 
 
 ## Install the starter kit
@@ -27,14 +27,14 @@ For your own convenience, to simplify these instructions, set three environment 
 * Install [the starter kit](https://github.com/awslabs/aws-templates-for-cbmc-proofs) itself.
   
   ```
-  cd ${CBMC_DIR}
+  cd ${CBMC_ROOT}
   git submodule add https://github.com/awslabs/aws-templates-for-cbmc-proofs.git aws-templates-for-cbmc-proofs
   ```
 
 * Install [litani](https://github.com/awslabs/aws-build-accumulator), a build tool used by the starter kit that makes it easy to build and check proofs concurrently.
 
   ```
-  cd ${CBMC_DIR}
+  cd ${CBMC_ROOT}
   git submodule add https://github.com/awslabs/aws-build-accumulator.git litani
   ```
 
@@ -48,12 +48,12 @@ For your own convenience, to simplify these instructions, set three environment 
 
 ## Set up the proof infrastructure 
 
-To set up the proof infrastructure, run the script `scripts/setup.py`.  It will ask you for the source root (which is `${SRC_DIR}`) and it will ask you for the path to the litani executable (which is `${CBMC_DIR}/litani/litani` using the names chosen in the instructions above).
+To set up the proof infrastructure, run the script `scripts/setup.py`.  It will ask you for the source root (which is `${SRCDIR}`) and it will ask you for the path to the litani executable (which is `${CBMC_ROOT}/litani/litani` using the names chosen in the instructions above).
 
 For example,
 
 ```
-cd ${CBMC_DIR}
+cd ${CBMC_ROOT}
 python3 aws-templates-for-cbmc-proofs/scripts/setup.py
   What is the path to the source root? /usr/project
   What is the path to the litani script? ./litani/litani
@@ -64,7 +64,7 @@ The script will install four directories:
 * `include`: Extra include files for your proofs go here.
 * `sources`: Extra source code for your proofs goes here. For example, you might write a method `allocate_header` to allocate a header struct taken as input by several of the functions you are proving correct.
 * `stubs`: Stubs for your proofs go here. For example, you might write stubs `read` and `write` for the methods used to read and write a device controlled by several of the functions you are proving correct.
-* `proofs`: This is the subtree containing your proofs. This is the root of the proof subtree denoted by `PROOF_DIR` in the instructions above.
+* `proofs`: This is the subtree containing your proofs. This is the root of the proof subtree denoted by `PROOF_ROOT` in the instructions above.
 
 The script will install four Makefiles:
 
@@ -84,11 +84,11 @@ The script will install four Makefiles:
 For each proof, run the script `scripts/setup-proof.py` to create a directory containing all the files you need to write a proof for a functions. The script will ask you for
   * The name of the function under test.
   * The path to the source file defining the function under test.
-  * The path to the source root (which is `${SRC_DIR}`).
-  * The path to the proof root (which is `${CBMC_DIR}/proofs`).
+  * The path to the source root (which is `${SRCDIR}`).
+  * The path to the proof root (which is `${CBMC_ROOT}/proofs`).
 
 ```
-cd ${CBMC_DIR}
+cd ${CBMC_ROOT}
 python3 aws-templates-for-cbmc-proofs/scripts/setup-proof.py
   What is the function name? device_read
   What is the path to the source file defining the function? /usr/project/src/device.c
