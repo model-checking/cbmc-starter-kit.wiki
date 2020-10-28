@@ -64,7 +64,7 @@ The script will install four directories:
 * `include`: Extra include files for your proofs go here.
 * `sources`: Extra source code for your proofs goes here. For example, you might write a method `allocate_header` to allocate a header struct taken as input by several of the functions you are proving correct.
 * `stubs`: Stubs for your proofs go here. For example, you might write stubs `read` and `write` for the methods used to read and write a device controlled by several of the functions you are proving correct.
-* `proofs`: This is the subtree containing you proofs. This is the root of the proof subtree denoted by `PROOF_DIR` in the instructions above.
+* `proofs`: This is the subtree containing your proofs. This is the root of the proof subtree denoted by `PROOF_DIR` in the instructions above.
 
 The script will install four Makefiles:
 
