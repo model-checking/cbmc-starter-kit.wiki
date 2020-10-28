@@ -1,4 +1,6 @@
-This is the CBMC Starter Kit, a collection of templates and training material to help you write proofs about C code using the [C Bounded Model Checker](https://www.cprover.org/cbmc/) or CBMC.
+The CBMC Starter Kit is a collection of templates and training material to help you write proofs about C code using the [C Bounded Model Checker](https://www.cprover.org/cbmc/) or CBMC.
+
+Get started writing proofs:
 
 * [Install CBMC](Install-CBMC): How to install CBMC and CBMC viewer
 * [Install the CBMC starter kit](Install-CBMC-starter-kit): How to install the CBMC starter kit
@@ -9,5 +11,5 @@ This is the CBMC Starter Kit, a collection of templates and training material to
 * [Code review for proofs](Code-review-for-proofs): A checklist for proof writers and reviewers to know when a proof is done
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 
-Many people have contributed to this work:
-* [Contributors](Contributors)
+Help others:
+* [Contributors](Contributors to this project)
