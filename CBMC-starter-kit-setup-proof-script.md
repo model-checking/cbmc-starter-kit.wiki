@@ -20,6 +20,3 @@ The script will use the function name FUNCTION you that you give to create a dir
 * [Makefile](CBMC-starter-kit-makefile): This is a template for the Makefile to build and check your proof (using `../Makefile.common` described above).
 
 That this point you should be able to cut-and-paste into these templates, type `make report`, and being debugging your first proof!
-
-You can cut and paste into the files, and type `make` to run and debug
-the proof.
