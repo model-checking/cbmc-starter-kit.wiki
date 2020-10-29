@@ -16,8 +16,8 @@ python3 aws-templates-for-cbmc-proofs/scripts/setup-proof.py
 ```
 
 The script will use the function name FUNCTION you that you give to create a directory FUNCTION.  Files in that directory include:
-* `FUNCTION_harness.c`: This is a template for the proof harness for the function FUNCTION.
-* `Makefile`: This is a template for the Makefile to build and check your proof (using `../Makefile.common` described above).
+* [FUNCTION_harness.c](CBMC-starter-kit-harness): This is a template for the proof harness for the function FUNCTION.
+* [Makefile](CBMC-starter-kit-makefile): This is a template for the Makefile to build and check your proof (using `../Makefile.common` described above).
 
 That this point you should be able to cut-and-paste into these templates, type `make report`, and being debugging your first proof!
 
