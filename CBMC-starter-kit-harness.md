@@ -1,1 +1,1 @@
-Each proof directory contains a proof harness.  The script [setup-proof.py](CBMC-starter-kit-setup-proof-script) installs a blank template, and the proof writer fills it in.
+Each proof directory contains a proof harness.  For the function `FUNCTION`, the directory `cbmc/proofs/FUNCTION` contains a file `FUNCTION_harness.c`.  The script [setup-proof.py](CBMC-starter-kit-setup-proof-script) installs a blank template for this file, and the proof writer fills it in.
