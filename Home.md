@@ -1,4 +1,4 @@
-The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded model checker for C code.  This wiki describes how to install CBMC, how to use a CBMC starter kit that makes it easy to write proofs, and how to learn to write proofs.
+The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded model checker for C code.  This wiki describes how to install CBMC, how to use a CBMC starter kit that makes it easy to write proofs, and how to learn to write CBMC proofs.
 
 * [Installation](Installation) of CBMC and CBMC viewer
 * [CBMC starter kit](CBMC-starter-kit) manual
