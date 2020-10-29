@@ -50,7 +50,7 @@ The remainder of this document describes how build each one of these components.
 We will use the `aws_array_list` module from [AWS C Common](https://github.com/awslabs/aws-c-common) open-source project as our running example.
 This module provides a polymorphic array defined as follows:
 
-```
+```c
 struct aws_array_list {
     struct aws_allocator *alloc;
     size_t current_size;
@@ -70,7 +70,7 @@ Users of this data structure are expected to access its fields using getter and 
 Similarly, since the C type system does not have support for polymorphism, authors of the getters and setters are responsible for ensuring that the list is accessed safely.
 The getter itself is defined as:
 
-```
+```c
 int aws_array_list_get_at_ptr(const struct aws_array_list *AWS_RESTRICT list, void **val, size_t index) {
     if (aws_array_list_length(list) > index) {
         *val = (void *)((uint8_t *)list->data + (list->item_size * index));
@@ -104,7 +104,7 @@ Our proofs have the following features:
 
 The following code is an example of a proof harness:
 
-```
+```c
 void aws_array_list_get_at_ptr_harness() {
     /* initialization */
     struct aws_array_list* list = can_fail_malloc(sizeof(*list));
@@ -157,7 +157,7 @@ We recommend approaching writing a proof-harness as an iterative process:
    
    For example, for the harness given above, an initial harness might look like:
 
-   ```
+```c
 void aws_array_list_get_at_ptr_harness() {
     /* initialization */
     struct aws_array_list* list;
@@ -169,7 +169,7 @@ void aws_array_list_get_at_ptr_harness() {
     /* call function under verification */
      aws_array_list_get_at_ptr(list, val, index);
 }
-	```
+```
 
    Note that we are leaving the inputs to the function completely unconstrained: we are simply declaring them on the stack, and then using them without assigning any values to them.
    In a normal C compiler, this would be undefined behaviour.
@@ -186,13 +186,13 @@ void aws_array_list_get_at_ptr_harness() {
 1. Run CBMC and observe the output.
    In the case of our running example, you will see errors that look like this
    
-   ```
+```
    Errors
      * In include/aws/common/array_list.inl
        * In aws_array_list_get_at_ptr
          * Line 347:
            * [trace] val != ((void*)0) check failed
-   ```
+```
    Consult our [guide to debugging CBMC output](DEBUGGING) for suggestions about how to understand this output.
 1. Constrain each input in turn until all warnings are resolved.
    See the sections on writing `_is_valid()` and `_ensure_is_allocated()` functions for details on how to do this
@@ -217,7 +217,7 @@ void aws_array_list_get_at_ptr_harness() {
    1. If the function succeeded, data-structures should be updated according to the function semantics.
    
    In our example harness, this is handled by the lines 
-```
+```c
     /* call function under verification */
     if(!aws_array_list_get_at_ptr(list, val, index)) {
       /* If aws_array_list_get_at_ptr is successful,
@@ -237,7 +237,7 @@ void aws_array_list_get_at_ptr_harness() {
 
 The Makefile for our running example looks like this:
 
-```
+```make
 # Sufficently long to get full coverage on the aws_array_list APIs
 # short enough that all proofs complete quickly
 MAX_ITEM_SIZE ?= 2
@@ -307,7 +307,7 @@ with the invariant that `data` points to `current_size`
 allocated bytes.
 After several iterations, the validity invariant for `array_list` ended up looking like this:
 
-```
+```c
 bool aws_array_list_is_valid(const struct aws_array_list *list) {
   if (!list) return false;
   size_t required_size = 0;
@@ -343,7 +343,7 @@ Any other validity constraints should be handled by the `is_valid()` check.
 
 The `ensure` function for the running example is:
 
-```
+```c
 void ensure_array_list_has_allocated_data_member(struct aws_array_list *const list) {
     if (list->current_size == 0 && list->length == 0) {
         __CPROVER_assume(list->data == NULL);
@@ -383,33 +383,33 @@ This provides value in several ways.
 
 In the running example, our verification harness assumed the following preconditions
 
-```
+```c
     __CPROVER_assume(aws_array_list_is_valid(list));
     __CPROVER_assume(val != NULL);
 ```
 
 These directly translate into preconditions in the function under test:
 
-```
+```c
     AWS_PRECONDITION(aws_array_list_is_valid(list));
     AWS_PRECONDITION(val != NULL);
 ```
 
 Similarly, the key postcondition checked in the verification harness is 
 
-```
+```c
     assert(aws_array_list_is_valid(list))
 ```
 
 This also directly translates into a postcondition in the function under test:
 
-```
+```c
     AWS_POSTCONDITION(aws_array_list_is_valid(list));
 ```
 
 Putting it all together: 
 
-```
+```c
 int aws_array_list_get_at_ptr(
         const struct aws_array_list* list,
         void **val,
