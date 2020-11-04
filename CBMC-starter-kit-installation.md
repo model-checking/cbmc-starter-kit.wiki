@@ -38,3 +38,7 @@ Setting up the starter kit involves two steps:
 
 * Run the [setup script](CBMC-starter-kit-setup-script) to install templates to build and check CBMC proofs.
 * Run the [proof setup script](CBMC-starter-kit-setup-proof-script) once for each proof to install templates to build and check a specific CBMC proof.
+
+## Litani
+
+You can learn more about litani from the [litani manual](https://awslabs.github.io/aws-build-accumulator).
