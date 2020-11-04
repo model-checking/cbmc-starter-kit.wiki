@@ -16,14 +16,22 @@ Installing the starter kit involves three steps. Set the variable `CBMC_ROOT` to
   git submodule add https://github.com/awslabs/aws-build-accumulator.git litani
   ```
 
-* Install [ninja](https://ninja-build.org/), a build tool used by litani.
+* Install [ninja](https://ninja-build.org/) (a build tool used by litani) and [gnuplot](http://www.gnuplot.info/) (a graphical tool used by litani) and the python packages [jinja](https://jinja.palletsprojects.com/en/2.11.x/) and [voluptuous](https://pypi.org/project/voluptuous/):
 
   ```
-  On MacOS:   brew install ninja
-  On Ubuntu:  sudo apt-get install ninja-build
-  On Windows: Download from https://github.com/ninja-build/ninja/releases
-  ```
+  On MacOS:   
+    brew install ninja gnuplot
+    sudo python3 -m pip install jinja2 voluptuous
 
+  On Ubuntu:  
+    sudo apt-get install ninja-build gnuplot
+    sudo python3 -m pip install jinja2 voluptuous
+
+  On Windows: 
+    ninja: Download from https://github.com/ninja-build/ninja/releases
+    gnuplot: Download from http://www.gnuplot.info/download.html
+    python3 -m pip install jinja2 voluptuous
+  ```
 ## Set up
 
 Setting up the starter kit involves two steps:
