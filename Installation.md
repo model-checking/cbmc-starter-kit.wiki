@@ -4,18 +4,23 @@ Install the basic tools:
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
 
 Install supporting tools (we assume you already have a C compiler and Python3):
+* CBMC viewer will require exuberant [ctags](https://sourceforge.net/projects/ctags).
+* CBMC starter kit will require [ninja](https://ninja-build.org/) and [gnuplot](http://www.gnuplot.info/) and the python packages [jinja](https://jinja.palletsprojects.com/en/2.11.x/) and [voluptuous](https://pypi.org/project/voluptuous/).
 
-* [ctags](https://sourceforge.net/projects/ctags): The [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc) will require exuberant ctags:
-
-  ```
-  On MacOS:   brew install ctags
-  On Ubuntu:  sudo apt-get install ctags
-  On Windows: Download from https://sourceforge.net/projects/ctags
-  ```
-* [ninja](https://ninja-build.org/): The [CBMC starter kit](https://github.com/awslabs/aws-templates-for-cbmc-proofs) will require ninja:
+They are easy to install now:
 
   ```
-  On MacOS:   brew install ninja
-  On Ubuntu:  sudo apt-get install ninja-build
-  On Windows: Download from https://github.com/ninja-build/ninja/releases
+  On MacOS:   
+    brew install ctags ninja gnuplot
+    sudo python3 -m pip install jinja2 voluptuous
+
+  On Ubuntu:  
+    sudo apt-get install ctags ninja-build gnuplot
+    sudo python3 -m pip install jinja2 voluptuous
+
+  On Windows: 
+    ctags: Download from https://sourceforge.net/projects/ctags
+    ninja: Download from https://github.com/ninja-build/ninja/releases
+    gnuplot: Download from http://www.gnuplot.info/download.html
+    python3 -m pip install jinja2 voluptuous
   ```
