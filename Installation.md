@@ -7,7 +7,7 @@ Install the supporting tools (we assume you already have a C compiler and Python
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc) will require exuberant [ctags](https://sourceforge.net/projects/ctags).
 * [CBMC starter kit](..) will require [ninja](https://ninja-build.org/) and [gnuplot](http://www.gnuplot.info/) and the python packages [jinja](https://jinja.palletsprojects.com/en/2.11.x/) and [voluptuous](https://pypi.org/project/voluptuous/).
 
-We recommend installing these tools now since they are so easy to install:
+We recommend that you install these supporting tools now since they are so easy to install:
 
   ```
   On MacOS:   
