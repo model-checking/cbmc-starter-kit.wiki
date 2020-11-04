@@ -6,6 +6,7 @@
 	* [Makefile.common](CBMC-starter-kit-makefile-common)
 	* [Makefile-project-defines](CBMC-starter-kit-makefile-project-defines)
 	* [Makefile-project-targets](CBMC-starter-kit-makefile-project-targets)
+	* [litani manual](https://awslabs.github.io/aws-build-accumulator)
   * [Writing proofs](CBMC-starter-kit-writing-proofs)
     * [Makefile](CBMC-starter-kit-makefile)
 	* [Proof harness](CBMC-starter-kit-harness)
