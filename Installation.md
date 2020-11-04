@@ -3,11 +3,11 @@ Install the basic tools:
 * [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
 
-Install supporting tools (we assume you already have a C compiler and Python3):
+Install the supporting tools (we assume you already have a C compiler and Python3):
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc) will require exuberant [ctags](https://sourceforge.net/projects/ctags).
 * [CBMC starter kit](..) will require [ninja](https://ninja-build.org/) and [gnuplot](http://www.gnuplot.info/) and the python packages [jinja](https://jinja.palletsprojects.com/en/2.11.x/) and [voluptuous](https://pypi.org/project/voluptuous/).
 
-They are easy to install now:
+We recommend installing these tools now since they are so easy to install:
 
   ```
   On MacOS:   
