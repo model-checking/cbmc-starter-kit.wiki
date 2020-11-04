@@ -41,4 +41,4 @@ Setting up the starter kit involves two steps:
 
 ## Litani
 
-You can learn more about litani from the [litani manual](https://awslabs.github.io/aws-build-accumulator).
+You can learn more about the build tool litani used by the starter kit from the [litani manual](https://awslabs.github.io/aws-build-accumulator).
