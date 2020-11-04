@@ -3,6 +3,7 @@ The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded
 * [Installation](Installation) of CBMC and CBMC viewer
 * [CBMC starter kit](CBMC-starter-kit) manual
   * [Installation](CBMC-starter-kit-installation) of the starter kit
+        * [litani](https://awslabs.github.io/aws-build-accumulator)
 	* [setup.py](CBMC-starter-kit-setup-script)
 	* [setup-proof.py](CBMC-starter-kit-setup-proof-script)
 	* [Makefile.common](CBMC-starter-kit-makefile-common)
