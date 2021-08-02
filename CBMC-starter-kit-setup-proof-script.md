@@ -7,8 +7,8 @@ For each proof, run the script `scripts/setup-proof.py` to create a directory co
   * The path to the proof root (which is `${CBMC_ROOT}/proofs`).
 
 ```
-cd ${CBMC_ROOT}
-python3 aws-templates-for-cbmc-proofs/scripts/setup-proof.py
+cd ${PROOF_ROOT}
+python3 ../aws-templates-for-cbmc-proofs/scripts/setup-proof.py
   What is the function name? device_read
   What is the path to the source file defining the function? /usr/project/src/device.c
   What is the path to the source root? /usr/project
