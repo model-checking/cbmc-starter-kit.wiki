@@ -32,6 +32,7 @@ To install and run CBMC and the Viewer you need several prerequisites; you likel
 
 ### Ubuntu
 * If python3 and pip are not already installed on your system
+
   ```sudo apt-get install python3 python3-pip``` 
 
 * Use apt-get to to install any of the non-Python prerequisites you may be missing
