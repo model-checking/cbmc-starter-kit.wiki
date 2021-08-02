@@ -17,7 +17,7 @@ To install and run CBMC and the Viewer you need several prerequisites; you likel
 
 ## Prerequisite Installation
 ### MacOS
-* If “brew” is not already in your path then install HomeBrew following the instructions on the  HomeBrew home page (https://brew.sh/) 
+* If “brew” is not already in your path then install HomeBrew following the instructions on [the HomeBrew home page](https://brew.sh/) 
 * If “python3” is not already in your path then use HomeBrew to instal it as follows:
 
   ```brew install python3```
