@@ -176,7 +176,7 @@ void aws_array_list_get_at_ptr_harness() {
    In CBMC, this is legal, but represents an **unconstrained value** (you may also hear this called a **non-determinstic** value).
    The CBMC tool will use a mathematical solver which considers every possible value of an unconstrained variable.
    If there exists a value which can cause an assertion failure, the solver will find it.
-   Conversely, if solver says the assertion cannot be violated, this forms mathematical *proof* that no such value exists.
+   Conversely, if the solver says the assertion cannot be violated, this forms mathematical *proof* that no such value exists.
    
    Leaving these values unconstrained will almost certainly lead to CBMC detecting violations, because real functions have implicit (or, if you're lucky, explicit) constraints on their inputs. 
    For example, it is typically a precondition of a function that pointers must either reference valid memory, or be `null`.
@@ -332,12 +332,12 @@ The invariant above describes four conditions satisfied by a valid `array_list`:
 ## The `ensure_allocated` function
 
 Ideally, all properties in a proof harness would be written in a declarative style.
-Unfortunately, CBMC currently does offer support that allows code to `__CPROVER_assume()` that memory is correctly allocated.
-Instead, it must be allocated using imperative calls to `malloc()`.
+Unfortunately, CBMC currently does not allow to use `__CPROVER_assume()` statements to assume that memory is correctly allocated for some data structure as a precondition for function verification.
+Instead, memory must be explicitly allocated in the harness before calling the function under analysis using imperative calls to `malloc()`.
 By default, CBMC `malloc()` never returns `null`.
-So its important that you explicitly handle the case where the pointer might be `null`.
+So it is important that your `ensure_allocated` function explicitly defines cases where pointers can be `null`, using adequately placed calls to `__CPROVER_assume({some pointer} == null)`.
 
-Its important to separate the work done in this function from the work done in an `is_valid` function.
+It is important to separate the work done in this function from the work done in an `is_valid` function.
 This function should only worry about allocating the memory needed by the data-structure.
 Any other validity constraints should be handled by the `is_valid()` check.
 
