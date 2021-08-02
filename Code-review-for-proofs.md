@@ -45,6 +45,7 @@ Check the following:
 	* --unsigned-overflow-check
 
   Note that the starter kit uses these flags by default.
+  The properties checked by these flags is documented [on the cprover website](http://www.cprover.org/cprover-manual/properties/).
   Note, however, that a developer may disable any one of these flags
   by editing project Makefile.common or
   by setting a makefile variable to the empty string
