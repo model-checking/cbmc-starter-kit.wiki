@@ -134,9 +134,9 @@ You can guide CBMC to the trace you want by sprinkling `__CPROVER_assume()` stat
 For example, you might `__CPROVER_assume()` that a function fails with an error code, to test whether the calling function handles that error code correctly.
 Or you might `__CPROVER_assume()` that a given variable is null, to simplify you search for the root cause of a null dereference.
 
-### Consider the possibility it is a fault in the code itself
+### Consider the possibility it is a fault in the code being verified
 
-In many cases, the error detected by CBMC represents a true issue within the code itself.
+In many cases, the error detected by CBMC represents a true issue within the code being verified.
 This is particularly common in the case of functions which fail to validate their inputs.
 In this case, the fix is either to validate the inputs, and return an error if given invalid inputs, or to document the requirements on the inputs, and state that actions on illegal inputs are undefined behaviour.
 Which solution you choose depends on the risk profile of the code.
@@ -146,14 +146,14 @@ In these cases, the solution is to either guarantee that inputs are sufficiently
 
 ## How do I improve proofs with low coverage?
 
-### Fix any CBMC errors
+### Fix any error detected by CBMC
 Make sure that there are no missing function definitions, or property violations.
 Both of these errors can affect coverage calculations.
 
 ### Check for truly unreachable code.
 
 In some cases, code may be truly unreachable - for example, redundant defensive checks.
-Or this may be code which is sometimes reachable, but not in the context of your proof.
+Or this may be code which is reachable using particular inputs, but not in the context of your proof.
 For example:
    
 ```
@@ -174,19 +174,19 @@ int function_being_tested() {
 ### Check for over-constrained inputs
 
 Consider the case where one side of a branch is not reached, or where execution does not continue past an assumption.
-In this case, it is possible that the inputs have been over-constrained 
+In this case, it is possible that the inputs have been over-constrained in the proof harness. You can try to relax some of the `__CPROVER_assume()` statements.
 
 
 ## How can I tell if my proof is over-constrained?
 
-This will normally appear in coverage - overconstrained proofs will normally have unreachable portions of code.
+This will normally appear in coverage - overconstrained proofs will usually have unreachable portions of code.
 You can also add a "smoke test", but adding assertions that you expect to fail to the code (which can be as simple as `assert(0)`).
-If these assertions do not fail, then sometime is wrong with your proof.
+If these assertions do not fail, then something is wrong with your proof.
 
 ## What should I do if CBMC crashes?
 
-1. Make a new branch, containing the exact code that caused cbmc to crash.
+1. Make a new branch in your project, containing the exact code that caused cbmc to crash.
    We recommend giving it a name like `cbmc-crashing-bug-1`.
-1. Push it to public github repo (if possible)
+1. Push it to a public github repo (if possible)
 1. Post a bug report [here](https://github.com/diffblue/cbmc/issues/new), linking to the branch that you pushed containing the bug.
 1. Post a bug report on this repo, linking to the bug that you posted on the main CBMC repo.
