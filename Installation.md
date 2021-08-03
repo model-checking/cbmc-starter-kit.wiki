@@ -15,7 +15,7 @@ and their dependencies
 
 ## Install the tool dependencies
 
-Install the tool dependencies by cutting-and-pasting the following commands into your shell. If you have already installed one of these dependencies --- for example, if you have already installed python3 and want to continue using that installation --- you may omit this dependency from the installation commands below.
+Install the tool dependencies by cutting-and-pasting the following commands into your shell. If you have already installed one of these dependencies --- for example, if you have already installed python3 and want to continue using that installation --- you may omit this dependency from the installation commands below.  We require Python 3.7 or later.
 
 ### MacOS
 
@@ -45,6 +45,7 @@ Install the tool dependencies with
 
 Install the binary tool dependencies by downloading them from
 
+  * python: Download from [https://www.python.org/downloads/windows/](https://www.python.org/downloads/windows/)  
   * ctags: Download from [https://sourceforge.net/projects/ctags](https://sourceforge.net/projects/ctags)
   * ninja: Download from [https://github.com/ninja-build/ninja/releases](https://github.com/ninja-build/ninja/releases)
   * gnuplot: Download from [http://www.gnuplot.info/download.html](http://www.gnuplot.info/download.html)
