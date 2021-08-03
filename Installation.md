@@ -1,59 +1,91 @@
-# Primary Tools
-The primary tools needed are as follows, though several prerequisites need to be installed first:
+This page gives instructions for installing the verification tools
+
 * [CBMC](https://www.cprover.org/cbmc/): The C Bounded Model Checker
-* [CBMC Viewer](https://github.com/awslabs/aws-viewer-for-cbmc): A report generator for CBMC proofs
+* [CBMC Viewer](https://github.com/awslabs/aws-viewer-for-cbmc): A CBMC proof viewer
 
-# Prerequisites 
-
-To install and run CBMC and the Viewer you need several prerequisites; you likely have some of these installed already:
+and their dependencies
 
 * [Python3](https://www.python.org/): A scripting language
-* [Exuberant Ctags](https://sourceforge.net/projects/ctags/): A source code indexing facility (required for the CBMC Viewer)
+* [Exuberant Ctags](https://sourceforge.net/projects/ctags/): A source code indexing facility
 * [Ninja](https://ninja-build.org/): A performant build system
 * [GnuPlot](http://www.gnuplot.info/): A graph generating tool for reports
 * [GraphViz](https://graphviz.org/): Another graph generating tool for reports
-* [Jinja2](https://jinja.palletsprojects.com/en/2.11.x/): A template library for Python
-* [Voluptuous](https://pypi.org/project/voluptuous/): A Python validation library
+* [Jinja2](https://jinja.palletsprojects.com/en/2.11.x/): A Python template package
+* [Voluptuous](https://pypi.org/project/voluptuous/): A Python validation package
 
-## Prerequisite Installation
+## Install the tool dependencies
+
+You can install the tool dependencies by cutting-and-pasting the following commands into your shell. If you have already installed one of these dependencies --- for example, if you have already installed python3 and want to continue using that installation --- you may omit this dependency from the installation commands below.
+
 ### MacOS
-* If “brew” is not already in your path then install HomeBrew following the instructions on [the HomeBrew home page](https://brew.sh/) 
-* If “python3” is not already in your path then use HomeBrew to instal it as follows:
 
-  ```brew install python3```
+[HomeBrew](https://brew.sh/) (or simply brew) is a popular package manager for MacOS.  Install brew with
 
-* Use HomeBrew to install any of the non-Python prerequisites you may be missing
+```
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
 
-  ```brew install ctags ninja gnuplot graphviz```
+Install the tool dependencies with
 
-* Use the Python pip installer to install any of the Python prerequisites may be missing
-
-  ```sudo python3 -m pip install jinja2 voluptuous```
+```
+  brew install python3 ctags ninja gnuplot graphviz
+  sudo python3 -m pip install jinja2 voluptuous
+```
 
 ### Ubuntu
-* If python3 and pip are not already installed on your system
 
-  ```sudo apt-get install python3 python3-pip``` 
+Install the tool dependencies with
 
-* Use apt-get to to install any of the non-Python prerequisites you may be missing
-
-  ```sudo apt-get install ctags ninja-build gnuplot graphviz```
-
-* Use the Python pip installer to install any of the Python prerequisites may be missing
-
-  ```sudo python3 -m pip install jinja2 voluptuous```
+```
+  sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
+  sudo python3 -m pip install jinja2 voluptuous
+```
 
 ### Windows
-* Download and install any of the non-Python prerequisites you may be missing
-    * ctags: Download from https://sourceforge.net/projects/ctags
-    * ninja: Download from https://github.com/ninja-build/ninja/releases
-    * gnuplot: Download from http://www.gnuplot.info/download.html
-    * graphviz: Download from https://graphviz.org/download/
-* Use the Python pip installer to install any of the Python prerequisites may be missing
 
-  ```python3 -m pip install jinja2 voluptuous```
+Install the binary tool dependencies by downloading them from
 
-# Install Primary Tools
+  * ctags: Download from [https://sourceforge.net/projects/ctags](https://sourceforge.net/projects/ctags)
+  * ninja: Download from [https://github.com/ninja-build/ninja/releases](https://github.com/ninja-build/ninja/releases)
+  * gnuplot: Download from [http://www.gnuplot.info/download.html](http://www.gnuplot.info/download.html)
+  * graphviz: Download from [https://graphviz.org/download/](https://graphviz.org/download/)
+
+Install the python dependencies with
+
+```
+  python3 -m pip install jinja2 voluptuous
+```
+
+## Install the tools
+
+You can install the tools themselves by following the installation instructions on the tool release pages below.  The tool dependencies mentioned on these tool release pages have already been installed by the dependency installation instructions given above.
+
 
 * [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
+
+## Test the tools
+
+You can test that tools are installed correctly with the following commands.  These commands run the memory safety proof for one method in the FreeRTOS HTTP implementation.  Expect this proof to take about a minute to run.
+
+```
+  git clone https://github.com/FreeRTOS/coreHTTP.git
+  cd coreHTTP
+  git submodule update --init --checkout --recursive
+
+  cd test/cbmc/proofs/HTTPClient_ReadHeader
+  make report
+  open html/html/index.html
+```
+
+You can run all 20+ memory saftey proofs with the following commands.  Expect these commands to take between 6 and 30 minutes to run depending on your machine:
+
+```
+  git clone https://github.com/FreeRTOS/coreHTTP.git
+  cd coreHTTP
+  git submodule update --init --checkout --recursive
+
+  cd test/cbmc/proofs
+  ./run-cbmc-proofs.py
+  open /tmp/litani/runs/*/html/index.html
+```
