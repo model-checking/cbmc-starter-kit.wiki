@@ -59,8 +59,7 @@ Install the python dependencies with
 
 ## Install the tools
 
-Install the tools themselves by following the installation instructions on the tool release pages below.  The tool dependencies mentioned on these pages have already been installed by the instructions above.
-
+Install the tools themselves by following the instructions on the tool release pages given below.  The instructions given above have already installed the tool dependencies mentioned on the tool release pages.
 
 * [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
