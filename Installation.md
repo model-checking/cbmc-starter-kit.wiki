@@ -64,7 +64,7 @@ Install the tools themselves from the tool release pages:
 * [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
 * [CBMC viewer](https://github.com/awslabs/aws-viewer-for-cbmc): Follow the instructions on the [CBMC viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest).
 
-The dependencies mentioned on these pages have already been installed by dependency installation instructions given above.
+The dependencies mentioned on these release pages have already been installed by the dependency installation instructions given above.
 
 ## Test the tools
 
