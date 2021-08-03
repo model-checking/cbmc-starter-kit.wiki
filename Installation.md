@@ -15,7 +15,7 @@ and their dependencies
 
 ## Install the tool dependencies
 
-You can install the tool dependencies by cutting-and-pasting the following commands into your shell. If you have already installed one of these dependencies --- for example, if you have already installed python3 and want to continue using that installation --- you may omit this dependency from the installation commands below.
+Install the tool dependencies by cutting-and-pasting the following commands into your shell. If you have already installed one of these dependencies --- for example, if you have already installed python3 and want to continue using that installation --- you may omit this dependency from the installation commands below.
 
 ### MacOS
 
@@ -58,7 +58,7 @@ Install the python dependencies with
 
 ## Install the tools
 
-You can install the tools themselves by following the installation instructions on the tool release pages below.  The tool dependencies mentioned on these tool release pages have already been installed by the dependency installation instructions given above.
+Install the tools themselves by following the installation instructions on the tool release pages below.  The tool dependencies mentioned on these pages have already been installed by the instructions above.
 
 
 * [CBMC](https://www.cprover.org/cbmc/): Follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest).
@@ -66,7 +66,7 @@ You can install the tools themselves by following the installation instructions 
 
 ## Test the tools
 
-You can test that tools are installed correctly with the following commands.  These commands run the memory safety proof for one method in the FreeRTOS HTTP implementation.  Expect this proof to take about a minute to run.
+Test that tools are installed correctly by cutting-and-pasting the following commands into your shell.  These commands run the memory safety proof for one method in the FreeRTOS HTTP implementation.  Expect this proof to take about a minute to run.
 
 ```
   git clone https://github.com/FreeRTOS/coreHTTP.git
@@ -78,7 +78,7 @@ You can test that tools are installed correctly with the following commands.  Th
   open html/html/index.html
 ```
 
-You can run all 20+ memory saftey proofs with the following commands.  Expect these commands to take between 6 and 30 minutes to run depending on your machine:
+You can run all 20+ memory saftey proofs with the following commands.  Expect these commands to take between 6 and 30 minutes to run depending on your machine.
 
 ```
   git clone https://github.com/FreeRTOS/coreHTTP.git
