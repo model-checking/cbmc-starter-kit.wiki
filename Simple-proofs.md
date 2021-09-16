@@ -4,6 +4,12 @@ Perhaps most important, this section introduces
 the concept of proof assumptions, and the importance of understanding the
 assumptions that a proof is making.
 
+* [Running CBMC](#running-cbmc)
+* [Unrolling loops](#unrolling-loops)
+* [Unrolling loops soundly](#unrolling-loops-soundly)
+* [Proof assumptions](#proof-assumptions)
+* [Running CBMC on a project](#running-cbmc-on-a-project)
+
 ## Running CBMC
 
 CBMC is a model checker for C.  This means that CBMC explores all
