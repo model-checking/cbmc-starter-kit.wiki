@@ -2,6 +2,10 @@ This section gives simple examples of writing a proof harness for CBMC.
 The purpose of a proof harness is to build a model of the environment of
 the function under test.
 
+* [Modeling input](#modeling-input)
+* [Modeling global state](#modeling-global-state)
+* [Modeling interfaces](#modeling-interfaces)
+
 ## Modeling input
 
 For simple functions, the model of the environment is just the input to the
