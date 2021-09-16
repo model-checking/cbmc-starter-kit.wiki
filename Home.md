@@ -14,6 +14,9 @@ The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded
 	* [Proof harness](CBMC-starter-kit-harness)
   * [Running proofs](CBMC-starter-kit-running-proofs) with the starter kit
     * [run-cbmc-proofs.py](CBMC-starter-kit-run-proofs-script)
+* [CBMC tutorial](CBMC-tutorial)
+  * [Simple proofs](Simple-proofs)
+  * [Proof harnesses](Proof-harnesses)
 * CBMC training
   * [Plan your proof](Plan-your-proof): How organize your proof, estimate the effort involved, and estimate the return on investment
   * [Write a good proof](Write-a-good-proof): What does a good proof look like?
