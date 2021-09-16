@@ -15,7 +15,7 @@ assumptions that a proof is making.
 CBMC is a model checker for C.  This means that CBMC explores all
 possible paths through our code on all possible inputs, and checks
 that all assertions in our code are true in all such paths.
-If we run CBMC on the program [int1.c](examples/int1.c)
+If we run CBMC on the program [int1.c](examples/simple/int1.c)
 
 
 ```
@@ -63,7 +63,7 @@ consists of a single step
     ----------------------------------------------------
       x=67108864 (00000100 00000000 00000000 00000000)
 ```
-that initializes `x` to `67108864`.  If we property initialize `x` to `0` as in the program [int2.c](examples/int2.c)
+that initializes `x` to `67108864`.  If we property initialize `x` to `0` as in the program [int2.c](examples/simple/int2.c)
 
 ```
     #include <assert.h>
@@ -97,7 +97,7 @@ a bound on the number of times it is expected to unwind any particular
 loop in our code.
 
 Sometimes CBMC can figure this out on its own.
-Consider the program [loop1.c](examples/loop1.c)
+Consider the program [loop1.c](examples/simple/loop1.c)
 
 ```
     #include<assert.h>
@@ -129,7 +129,7 @@ and CBMC will print
     VERIFICATION SUCCESSFUL
 ```
 
-Sometimes CBMC needs help.  Consider the program [loop2.c](examples/loop2.c)
+Sometimes CBMC needs help.  Consider the program [loop2.c](examples/simple/loop2.c)
 
 ```
     #include<assert.h>
@@ -183,7 +183,7 @@ We can ask CBMC to prove that we have unwounded loops enough times: We
 can ask CBMC to prove that the loop termination condition is guaranteed
 to be true after the specified number of unwindings.  We do this by
 running CBMC with the flag `--unwinding-assertions`.  For example, running
-CBMC on the first program [loop1.c](examples/loop1.c) with
+CBMC on the first program [loop1.c](examples/simple/loop1.c) with
 
 ```
     cbmc --unwind 11 --unwinding-assertions loop1.c
@@ -195,7 +195,7 @@ succeeds with
     VERIFICATION SUCCESSFUL
 ```
 
-but running CBMC on the second program [loop2.c](examples/loop2.c) with
+but running CBMC on the second program [loop2.c](examples/simple/loop2.c) with
 
 ```
     cbmc --unwind 11 --unwinding-assertions loop2.c
@@ -217,7 +217,7 @@ If we are only going to unwind loops 10 times, then we have to restrict
 ourselves to arrays of at most 10 elements.
 We need to tell CBMC to assume that `bound` is at most 10.
 We make this assumption with the instrinsic function `__CPROVER_assume`.
-Consider the program [loop2a.c](examples/loop2a.c)
+Consider the program [loop2a.c](examples/simple/loop2a.c)
 
 ```
     #include<assert.h>
@@ -294,7 +294,7 @@ In practice, the resulting goto program is just too enormous
 to use in the proof of a single function, but we will get into that later.
 
 We use `goto-cc` just like we use `gcc`.
-With our first program [int1.c](examples/int1.c), we ran CBMC on the
+With our first program [int1.c](examples/simple/int1.c), we ran CBMC on the
 source file with
 
 ```

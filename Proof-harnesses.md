@@ -12,7 +12,7 @@ For simple functions, the model of the environment is just the input to the
 function.
 
 
-Suppose we have a library [library1.c](examples/library1.c)
+Suppose we have a library [library1.c](examples/harness/library1.c)
 
 ```
     #include <assert.h>
@@ -28,7 +28,7 @@ Suppose we have a library [library1.c](examples/library1.c)
 ```
 
 and we want to test function `beta1`.  The input to function `beta1`
-is an integer `b`.  We write a proof harness [harness1.c](examples/harness1.c)
+is an integer `b`.  We write a proof harness [harness1.c](examples/harness/harness1.c)
 
 ```
     int beta1(int b);
@@ -60,7 +60,7 @@ is low-level system code that depends on a system table, and we want
 to know the code works no matter what has been stored in the system
 table.
 
-Suppose we have a library [library2.c](examples/library2.c)
+Suppose we have a library [library2.c](examples/harness/library2.c)
 
 ```
     #include <assert.h>
@@ -86,7 +86,7 @@ many times `beta2` has been invoked in the past.
 
 We do this by writing a proof harness that choses an unconstrained value
 for both the function input `b` and the global variable `counter`.
-We write a proof harness [harness2.c](examples/harness2.c)
+We write a proof harness [harness2.c](examples/harness/harness2.c)
 
 ```
     extern int counter;
@@ -122,7 +122,7 @@ methods.  We want our code to work independent of the protocol implementation,
 so we replace the implementations of the functions in the protocol interface
 with stubs that over-approximate the behaviors of the implementations.
 
-Suppose we have a library [library3.c](examples/library3.c)
+Suppose we have a library [library3.c](examples/harness/library3.c)
 
 ```
     #include <assert.h>
@@ -139,7 +139,7 @@ Suppose we have a library [library3.c](examples/library3.c)
 ```
 
 that depends on `send` and `receive` methods from a network interface.
-We stub out the network interface with [network3.c](examples/network3.c)
+We stub out the network interface with [network3.c](examples/harness/network3.c)
 
 ```
     int receive() {
@@ -155,7 +155,7 @@ We stub out the network interface with [network3.c](examples/network3.c)
 
 ```
 
-We write the proof harness [harness3.c](examples/harness3.c)
+We write the proof harness [harness3.c](examples/harness/harness3.c)
 
 ```
     int alpha(int x);
@@ -183,7 +183,7 @@ Suppose the mistake is in our model of the network.  Suppose our
 network only transmits positive integers.  Then we can fix our stub of
 the `receive` method to return not an unconstrained integer but an
 unconstrained positive integer.
-We change our stubs for the network to [network3a.c](examples/network3a.c)
+We change our stubs for the network to [network3a.c](examples/harness/network3a.c)
 
 ```
     int receive() {
