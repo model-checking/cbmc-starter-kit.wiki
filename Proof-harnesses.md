@@ -1,10 +1,15 @@
 This section gives simple examples of writing a proof harness for CBMC.
 The purpose of a proof harness is to build a model of the environment of
-the function under test.
+the function under test.  The purpose of this model (the proof harness)
+is to collect in one place all of the assumptions required for the proof
+to hold.
 
 * [Modeling input](#modeling-input)
 * [Modeling global state](#modeling-global-state)
 * [Modeling interfaces](#modeling-interfaces)
+* [Allocating data](#allocating-data)
+* [Validating data](#validating-data)
+* [Proofs make assumptions](#proofs-make-assumptions)
 
 ## Modeling input
 
@@ -210,3 +215,139 @@ We run CBMC with
 ```
 
 and declare victory at the successful verification.
+
+## Allocating data
+
+For projects where functions take pointers to data on the heap, we
+recommend writing functions to allocate unconstrained values on the
+heap of the appropriate types for use in proof harnesses.
+
+Consider a string buffer defined by
+
+```
+typedef struct { size_t length; char* buffer; } strbuf;
+```
+
+and consider a function that takes a pointer to a string buffer and
+caches the fifth character in the buffer into a global variable
+
+```
+char cache;
+void cache_fifth_char(strbuf* str) { cache = str->buffer[4]; }
+```
+
+Let's try to prove that this function is memory safe (although,
+obviously, it is not).  Memory safety means that we never dereference
+an invalid pointer and we never try to access data outside the bounds
+of a valid object.  We can do this by calling CBMC with the flags
+`--pointer-check` and `--bounds-check`.  Let's prove this even in the
+case where malloc can fail and return NULL instead of a pointer.  The
+default model of malloc in CBMC never fails, but we can change to a
+model of mailloc that can fail and return NULL by calling CBMC with
+the flags `--malloc-may-fail` and `--malloc-fail-null`.
+
+The function `cache_fifth_char` takes a pointer to a string buffer on
+the heap, so let write a function that allocates a string buffer.
+
+```
+strbuf* strbuf_allocate(size_t length) {
+  strbuf* str = malloc(sizeof(strbuf));
+  if (str == NULL) return NULL;
+  str->length = length;
+  str->buffer = malloc(length);
+  return str;
+}
+```
+
+Now we can write a proof harness for the function
+
+```
+main() {
+  size_t len;
+  strbuf* str = strbuf_allocate(len);
+
+  cache_fifth_char(str);
+}
+```
+
+Pulling all of this together into a single file
+[strbuf1.c](examples/harness/strbuf1.c), we can run cbmc on this file
+with
+
+```
+cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf1.c
+```
+
+and the result is a slew of verification failures including
+
+```
+[cache_fifth_char.pointer_dereference.1] line 7 dereference failure: pointer NULL in str->buffer: FAILURE
+[cache_fifth_char.pointer_dereference.7] line 7 dereference failure: pointer NULL in str->buffer[(signed long int)4]: FAILURE
+[cache_fifth_char.pointer_dereference.11] line 7 dereference failure: pointer outside object bounds in str->buffer[(signed long int)4]: FAILURE
+```
+
+The first is saying that `str` may be NULL, the second is saying that
+`str->buffer` may be NULL, and the third is saying that `str->buffer`
+may not have 5 character in it.
+
+We are obviously going to have to make some assumptions about the
+string buffer before we can prove that the function is memory safe.
+
+## Validating data
+
+For projects that require allocating objects of various types on the heap, we
+recommend writing predicates that say what well-formed objects of these
+types look like.
+
+In the case of our example, a valid pointer to a string buffer must be
+nonnull, and a valid string buffer must have a buffer that is nonnull.
+
+```
+bool strbuf_is_valid(strbuf* str) {
+  if (str == NULL) return false;
+  if (str->buffer == NULL) return false;
+  return true;
+}
+```
+
+With this predicate, we can write a proof harness that assumes the string
+buffer allocated on the heap is valid before calling the function.  We can
+also assert that the string buffer remains valid after calling the function.
+And we can assume that the buffer has at least 5 characters in it.
+In fact, we can prove the this remains true after the function invocation,
+meaning that the function preserves the validity of its input.
+
+```
+main() {
+  size_t len;
+  strbuf* str = strbuf_allocate(len);
+
+  __CPROVER_assume(strbuf_is_valid(str));
+  __CPROVER_assume(str->length > 4);
+
+  cache_fifth_char(str);
+
+  __CPROVER_assert(strbuf_is_valid(str), "String buffer remains valid");
+  __CPROVER_assert(str->length > 4, "String buffer remains length >4");
+}
+```
+
+Pulling all of this together into [strbuf2.c](examples/harness/strbuf2.c),
+we can run CBMC
+
+```
+cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf2.c
+```
+
+and rejoice in the successful validation.
+
+## Proofs make assumptions
+
+Notice that in our last proof harness, we worked hard to make as
+explicit as possible all of the assumptions required for memory safety
+to hold: The pointer must be a valid pointer to a valid string buffer
+with at least five characters in it.  It is the responsibility of the
+programmer to make certain that these assumptions are true when the
+function is called.  If the function is every called in a context
+where one of these assumptions is false, the proof of memory safety
+has no meaning.  All bets are off.

@@ -1,0 +1,187 @@
+<p>This section gives simple examples of writing a proof harness for CBMC. The purpose of a proof harness is to build a model of the environment of the function under test. The purpose of this model (the proof harness) is to collect in one place all of the assumptions required for the proof to hold.</p>
+<ul>
+<li><a href="#modeling-input">Modeling input</a></li>
+<li><a href="#modeling-global-state">Modeling global state</a></li>
+<li><a href="#modeling-interfaces">Modeling interfaces</a></li>
+<li><a href="#allocating-data">Allocating data</a></li>
+<li><a href="#validating-data">Validating data</a></li>
+<li><a href="#proofs-make-assumptions">Proofs make assumptions</a></li>
+</ul>
+<h2 id="modeling-input">Modeling input</h2>
+<p>For simple functions, the model of the environment is just the input to the function.</p>
+<p>Suppose we have a library <a href="examples/harness/library1.c">library1.c</a></p>
+<pre><code>    #include &lt;assert.h&gt;
+
+    int alpha1(int a) {
+      return a+1;
+    }
+
+    int beta1(int b) {
+      int bb = alpha1(b);
+      assert(bb == b);
+    }</code></pre>
+<p>and we want to test function <code>beta1</code>. The input to function <code>beta1</code> is an integer <code>b</code>. We write a proof harness <a href="examples/harness/harness1.c">harness1.c</a></p>
+<pre><code>    int beta1(int b);
+
+    main() {
+      int x;
+      beta1(x);
+    }</code></pre>
+<p>that allocates an unconstrained integer named <code>x</code> and invokes <code>beta1</code> on <code>x</code>.</p>
+<p>We run CBMC on the result with</p>
+<pre><code>    goto-cc -o library1.goto library1.c
+    goto-cc -o harness1.goto harness1.c
+    goto-cc -o proof1.goto library1.goto harness1.goto
+    cbmc proof1.goto</code></pre>
+<p>and we see a violation of the assertion <code>bb == b</code>. Correcting this assertion to <code>bb == b + 1</code> fixes the problem.</p>
+<h2 id="modeling-global-state">Modeling global state</h2>
+<p>Sometimes a function depends on gobal state. A common example is low-level system code that depends on a system table, and we want to know the code works no matter what has been stored in the system table.</p>
+<p>Suppose we have a library <a href="examples/harness/library2.c">library2.c</a></p>
+<pre><code>    #include &lt;assert.h&gt;
+
+    int counter = 0;
+
+    int alpha2(int a) {
+      counter = counter + 1;
+      return a+counter;
+    }
+
+    int beta2(int b) {
+      int bb = alpha2(b);
+      assert(bb == b + 1);
+    }</code></pre>
+<p>and we want to test function <code>beta2</code>. This time the function <code>beta2</code> depends on its input <code>b</code>, but it also depends on a global variable <code>counter</code> that is initialized to <code>0</code> but is changed with each invocation of <code>beta2</code>. We want to know that <code>beta2</code> always works, no matter how many times <code>beta2</code> has been invoked in the past.</p>
+<p>We do this by writing a proof harness that choses an unconstrained value for both the function input <code>b</code> and the global variable <code>counter</code>. We write a proof harness <a href="examples/harness/harness2.c">harness2.c</a></p>
+<pre><code>    extern int counter;
+    int beta2(int b);
+
+    main() {
+      int cnt;
+      counter = cnt;
+
+      int x;
+      beta2(x);
+    }</code></pre>
+<p>We run CBMC on the result with</p>
+<pre><code>    goto-cc -o library2.goto library2.c
+    goto-cc -o harness2.goto harness2.c
+    goto-cc -o proof2.goto library2.goto harness2.goto
+    cbmc proof2.goto</code></pre>
+<p>and see a violation of the assertion <code>bb == b + 1</code>. We correct this to <code>bb &gt;= b + 1</code> and we are done.</p>
+<h2 id="modeling-interfaces">Modeling interfaces</h2>
+<p>Sometimes a function depends on an implementation of an interface that we don’t care to test. A common example is a function the depends on a network communication protocol like HTTP with <code>send</code> and <code>receive</code> methods. We want our code to work independent of the protocol implementation, so we replace the implementations of the functions in the protocol interface with stubs that over-approximate the behaviors of the implementations.</p>
+<p>Suppose we have a library <a href="examples/harness/library3.c">library3.c</a></p>
+<pre><code>    #include &lt;assert.h&gt;
+
+    void send(int msg);
+    int receive();
+
+    int alpha(int x) {
+      int y = receive();
+      assert(y &gt; 0);
+      return y+1;
+    }
+</code></pre>
+<p>that depends on <code>send</code> and <code>receive</code> methods from a network interface. We stub out the network interface with <a href="examples/harness/network3.c">network3.c</a></p>
+<pre><code>    int receive() {
+      // model receiving an unconstrained integer value from the network
+      int msg;
+      return msg;
+    }
+
+    void send(int msg) {
+      // model sending an integer over the network (nothing to do)
+      return;
+    }
+</code></pre>
+<p>We write the proof harness <a href="examples/harness/harness3.c">harness3.c</a></p>
+<pre><code>    int alpha(int x);
+
+    main() {
+      int x;
+      alpha(x);
+    }
+</code></pre>
+<p>We run CBMC with</p>
+<pre><code>    goto-cc -o network3.goto network3.c
+    goto-cc -o library3.goto library3.c
+    goto-cc -o harness3.goto harness3.c
+    goto-cc -o proof3.goto network3.goto library3.goto harness3.goto
+    cbmc proof3.goto</code></pre>
+<p>and we get a failure of the assertion <code>y &gt; 0</code>.</p>
+<p>Suppose the mistake is in our model of the network. Suppose our network only transmits positive integers. Then we can fix our stub of the <code>receive</code> method to return not an unconstrained integer but an unconstrained positive integer. We change our stubs for the network to <a href="examples/harness/network3a.c">network3a.c</a></p>
+<pre><code>    int receive() {
+      // model receiving an unconstrained POSTIVE integer value from the network
+      int msg;
+      __CPROVER_assume(msg &gt; 0);
+      return msg;
+    }
+
+    void send(int msg) {
+      // model sending an integer over the network (nothing to do)
+      return;
+    }</code></pre>
+<p>We run CBMC with</p>
+<pre><code>    goto-cc -o network3a.goto network3a.c
+    goto-cc -o library3.goto library3.c
+    goto-cc -o harness3.goto harness3.c
+    goto-cc -o proof3.goto network3a.goto library3.goto harness3.goto
+    cbmc proof3.goto</code></pre>
+<p>and declare victory at the successful verification.</p>
+<h2 id="allocating-data">Allocating data</h2>
+<p>For projects where functions take pointers to data on the heap, we recommend writing functions to allocate unconstrained values on the heap of the appropriate types for use in proof harnesses.</p>
+<p>Consider a string buffer defined by</p>
+<pre><code>typedef struct { size_t length; char* buffer; } strbuf;</code></pre>
+<p>and consider a function that takes a pointer to a string buffer and caches the fifth character in the buffer into a global variable</p>
+<pre><code>char cache;
+void cache_fifth_char(strbuf* str) { cache = str-&gt;buffer[4]; }</code></pre>
+<p>Let’s try to prove that this function is memory safe (although, obviously, it is not). Memory safety means that we never dereference an invalid pointer and we never try to access data outside the bounds of a valid object. We can do this by calling CBMC with the flags <code>--pointer-check</code> and <code>--bounds-check</code>. Let’s prove this even in the case where malloc can fail and return NULL instead of a pointer. The default model of malloc in CBMC never fails, but we can change to a model of mailloc that can fail and return NULL by calling CBMC with the flags <code>--malloc-may-fail</code> and <code>--malloc-fail-null</code>.</p>
+<p>The function <code>cache_fifth_char</code> takes a pointer to a string buffer on the heap, so let write a function that allocates a string buffer.</p>
+<pre><code>strbuf* strbuf_allocate(size_t length) {
+  strbuf* str = malloc(sizeof(strbuf));
+  if (str == NULL) return NULL;
+  str-&gt;length = length;
+  str-&gt;buffer = malloc(length);
+  return str;
+}</code></pre>
+<p>Now we can write a proof harness for the function</p>
+<pre><code>main() {
+  size_t len;
+  strbuf* str = strbuf_allocate(len);
+
+  cache_fifth_char(str);
+}</code></pre>
+<p>Pulling all of this together into a single file <a href="examples/harness/strbuf1.c">strbuf1.c</a>, we can run cbmc on this file with</p>
+<pre><code>cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf1.c</code></pre>
+<p>and the result is a slew of verification failures including</p>
+<pre><code>[cache_fifth_char.pointer_dereference.1] line 7 dereference failure: pointer NULL in str-&gt;buffer: FAILURE
+[cache_fifth_char.pointer_dereference.7] line 7 dereference failure: pointer NULL in str-&gt;buffer[(signed long int)4]: FAILURE
+[cache_fifth_char.pointer_dereference.11] line 7 dereference failure: pointer outside object bounds in str-&gt;buffer[(signed long int)4]: FAILURE</code></pre>
+<p>The first is saying that <code>str</code> may be NULL, the second is saying that <code>str-&gt;buffer</code> may be NULL, and the third is saying that <code>str-&gt;buffer</code> may not have 5 character in it.</p>
+<p>We are obviously going to have to make some assumptions about the string buffer before we can prove that the function is memory safe.</p>
+<h2 id="validating-data">Validating data</h2>
+<p>For projects that require allocating objects of various types on the heap, we recommend writing predicates that say what well-formed objects of these types look like.</p>
+<p>In the case of our example, a valid pointer to a string buffer must be nonnull, and a valid string buffer must have a buffer that is nonnull.</p>
+<pre><code>bool strbuf_is_valid(strbuf* str) {
+  if (str == NULL) return false;
+  if (str-&gt;buffer == NULL) return false;
+  return true;
+}</code></pre>
+<p>With this predicate, we can write a proof harness that assumes the string buffer allocated on the heap is valid before calling the function. We can also assert that the string buffer remains valid after calling the function. And we can assume that the buffer has at least 5 characters in it. In fact, we can prove the this remains true after the function invocation, meaning that the function preserves the validity of its input.</p>
+<pre><code>main() {
+  size_t len;
+  strbuf* str = strbuf_allocate(len);
+
+  __CPROVER_assume(strbuf_is_valid(str));
+  __CPROVER_assume(str-&gt;length &gt; 4);
+
+  cache_fifth_char(str);
+
+  __CPROVER_assert(strbuf_is_valid(str), &quot;String buffer remains valid&quot;);
+  __CPROVER_assert(str-&gt;length &gt; 4, &quot;String buffer remains length &gt;4&quot;);
+}</code></pre>
+<p>Pulling all of this together into <a href="examples/harness/strbuf2.c">strbuf2.c</a>, we can run CBMC</p>
+<pre><code>cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf2.c</code></pre>
+<p>and rejoice in the successful validation.</p>
+<h2 id="proofs-make-assumptions">Proofs make assumptions</h2>
+<p>Notice that in our last proof harness, we worked hard to make as explicit as possible all of the assumptions required for memory safety to hold: The pointer must be a valid pointer to a valid string buffer with at least five character. It is the responsibility of the programmer to make certain that these assumptions are true when the function is called. If the function is every called in a context where one of these assumptions is false, the proof of memory safety has no meaning. All bets are off.</p>
