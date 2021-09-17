@@ -15,6 +15,7 @@
 * [CBMC tutorial](CBMC-tutorial)
   * [Simple proofs](Simple-proofs)
   * [Proof harnesses](Proof-harnesses)
+  * [Function contracts](Function-contracts)
 * CBMC training
   * [Plan your proof](Plan-your-proof)
   * [Write a good proof](Write-a-good-proof)
