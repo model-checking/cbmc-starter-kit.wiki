@@ -272,9 +272,9 @@ and add the missing postcondition [contract2a.c](examples/contract/contract2a.c)
 `cache_fifth_char` satisfies the new function contract with
 
 ```
-goto-cc -o contract2.goto contract2.c
-goto-instrument --enforce-contract cache_fifth_char contract2.goto proof2.goto
-cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof2.goto
+goto-cc -o contract2a.goto contract2a.c
+goto-instrument --enforce-contract cache_fifth_char contract2a.goto proof2a.goto
+cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof2a.goto
 ```
 
 Now we really are done, and we have learned an important lesson:
