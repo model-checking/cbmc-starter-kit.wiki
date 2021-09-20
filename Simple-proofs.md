@@ -41,8 +41,7 @@ then CBMC will report an assertion failure with output that includes the lines
 VERIFICATION FAILED
 ```
 
-The problem is that `x` is an uninitialized stack variable.  CBMC considered
-all possible values that could be left on the stack for `x`
+The problem is that `x` is an uninitialized stack variable, and CBMC considers it can take any value.  This is a way for CBMC to consider all possible values that could be left on the stack for `x`
 by previous programs when this program begins.  One of those values
 is not zero.
 
