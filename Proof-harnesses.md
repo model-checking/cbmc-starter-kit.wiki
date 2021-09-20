@@ -224,11 +224,11 @@ void send(int msg) {
 We run CBMC with
 
 ```bash
-    goto-cc -o network3a.goto network3a.c
-    goto-cc -o library3.goto library3.c
-    goto-cc -o harness3.goto harness3.c
-    goto-cc -o proof3.goto network3a.goto library3.goto harness3.goto
-    cbmc proof3.goto
+goto-cc -o network3a.goto network3a.c
+goto-cc -o library3.goto library3.c
+goto-cc -o harness3.goto harness3.c
+goto-cc -o proof3.goto network3a.goto library3.goto harness3.goto
+cbmc proof3.goto
 ```
 
 and declare victory at the successful verification.
