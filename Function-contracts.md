@@ -165,7 +165,7 @@ function invocation.  It says that the value of `counter` after function
 return is one greater than the value of `counter` before function
 invocation.
 
-The third line says that the function now increments `counter` in additon
+The third line says that the function now modifies `counter` in additon
 to `cache`.
 
 You can see the full example in [contract2.c](examples/contract/contract2.c)
