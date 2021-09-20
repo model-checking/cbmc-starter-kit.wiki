@@ -126,7 +126,7 @@ In particular, left unchanged is
 * the contents of the buffer pointed to by `str->buffer`.
 
 This means that our ensures clauses are actually unnecessary, because they follow immediately from
-the assigns clause.  Let's leave them alone for now and treat them as valuable documentation.
+the preconditions and the assigns clause.  Let's leave them alone for now and treat them as valuable documentation.
 
 But let's modify this function just a bit to illustrate things we
 can say with function contracts that are harder to say
