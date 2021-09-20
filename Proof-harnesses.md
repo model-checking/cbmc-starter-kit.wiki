@@ -125,8 +125,18 @@ goto-cc -o proof2.goto library2.goto harness2.goto
 cbmc proof2.goto
 ```
 
-and see a violation of the assertion `bb == b + 1`.  We correct this
-to `bb >= b + 1` and we are done.
+and see a violation of the assertion `bb == b + 1`.  
+
+```bash
+** Results:
+library2.c function beta2
+[beta2.assertion.1] line 12 assertion bb == b + 1: FAILURE
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+```
+
+We correct this to `bb >= b + 1` and we are done.
 
 ## Modeling interfaces
 
