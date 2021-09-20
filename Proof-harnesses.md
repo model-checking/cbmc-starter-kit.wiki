@@ -55,8 +55,18 @@ goto-cc -o proof1.goto library1.goto harness1.goto
 cbmc proof1.goto
 ```
 
-and we see a violation of the assertion `bb == b`.  Correcting this
-assertion to `bb == b + 1` fixes the problem.
+and we see a violation of the assertion `bb == b`.  
+
+```
+** Results:
+library1.c function beta1
+[beta1.assertion.1] line 9 assertion bb == b: FAILURE
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+```
+
+Correcting this assertion to `bb == b + 1` fixes the problem.
 
 ## Modeling global state
 
