@@ -19,7 +19,7 @@ function.
 
 Suppose we have a library [library1.c](examples/harness/library1.c)
 
-```
+```c
 #include <assert.h>
 
 int alpha1(int a) {
@@ -35,7 +35,7 @@ int beta1(int b) {
 and we want to test function `beta1`.  The input to function `beta1`
 is an integer `b`.  We write a proof harness [harness1.c](examples/harness/harness1.c)
 
-```
+```c
 int beta1(int b);
 
 main() {
@@ -48,7 +48,7 @@ that allocates an unconstrained integer named `x` and invokes `beta1` on `x`.
 
 We run CBMC on the result with
 
-```
+```bash
 goto-cc -o library1.goto library1.c
 goto-cc -o harness1.goto harness1.c
 goto-cc -o proof1.goto library1.goto harness1.goto
@@ -57,7 +57,7 @@ cbmc proof1.goto
 
 and we see a violation of the assertion `bb == b`.  
 
-```
+```bash
 ** Results:
 library1.c function beta1
 [beta1.assertion.1] line 9 assertion bb == b: FAILURE
@@ -77,7 +77,7 @@ table.
 
 Suppose we have a library [library2.c](examples/harness/library2.c)
 
-```
+```c
 #include <assert.h>
 
 int counter = 0;
@@ -103,7 +103,7 @@ We do this by writing a proof harness that choses an unconstrained value
 for both the function input `b` and the global variable `counter`.
 We write a proof harness [harness2.c](examples/harness/harness2.c)
 
-```
+```c
 extern int counter;
 int beta2(int b);
 
@@ -118,7 +118,7 @@ main() {
 
 We run CBMC on the result with
 
-```
+```bash
 goto-cc -o library2.goto library2.c
 goto-cc -o harness2.goto harness2.c
 goto-cc -o proof2.goto library2.goto harness2.goto
@@ -139,7 +139,7 @@ with stubs that over-approximate the behaviors of the implementations.
 
 Suppose we have a library [library3.c](examples/harness/library3.c)
 
-```
+```c
 #include <assert.h>
 
 void send(int msg);
@@ -155,7 +155,7 @@ int alpha(int x) {
 that depends on `send` and `receive` methods from a network interface.
 We stub out the network interface with [network3.c](examples/harness/network3.c)
 
-```
+```c
 int receive() {
     // model receiving an unconstrained integer value from the network
     int msg;
@@ -166,13 +166,11 @@ void send(int msg) {
     // model sending an integer over the network (nothing to do)
     return;
 }
-
-
 ```
 
 We write the proof harness [harness3.c](examples/harness/harness3.c)
 
-```
+```c
 int alpha(int x);
 
 main() {
@@ -183,7 +181,7 @@ main() {
 
 We run CBMC with
 
-```
+```bash
 goto-cc -o network3.goto network3.c
 goto-cc -o library3.goto library3.c
 goto-cc -o harness3.goto harness3.c
@@ -199,7 +197,7 @@ the `receive` method to return not an unconstrained integer but an
 unconstrained positive integer.
 We change our stubs for the network to [network3a.c](examples/harness/network3a.c)
 
-```
+```c
 int receive() {
     // model receiving an unconstrained POSTIVE integer value from the network
     int msg;
@@ -215,7 +213,7 @@ void send(int msg) {
 
 We run CBMC with
 
-```
+```bash
     goto-cc -o network3a.goto network3a.c
     goto-cc -o library3.goto library3.c
     goto-cc -o harness3.goto harness3.c
@@ -233,14 +231,14 @@ heap of the appropriate types for use in proof harnesses.
 
 Consider a string buffer defined by
 
-```
+```c
 typedef struct { size_t length; char* buffer; } strbuf;
 ```
 
 and consider a function that takes a pointer to a string buffer and
 caches the fifth character in the buffer into a global variable
 
-```
+```c
 char cache;
 void cache_fifth_char(strbuf* str) { cache = str->buffer[4]; }
 ```
@@ -258,7 +256,7 @@ the flags `--malloc-may-fail` and `--malloc-fail-null`.
 The function `cache_fifth_char` takes a pointer to a string buffer on
 the heap, so let write a function that allocates a string buffer.
 
-```
+```c
 strbuf* strbuf_allocate(size_t length) {
   strbuf* str = malloc(sizeof(strbuf));
   if (str == NULL) return NULL;
@@ -270,7 +268,7 @@ strbuf* strbuf_allocate(size_t length) {
 
 Now we can write a proof harness for the function
 
-```
+```c
 main() {
   size_t len;
   strbuf* str = strbuf_allocate(len);
@@ -283,13 +281,13 @@ Pulling all of this together into a single file
 [strbuf1.c](examples/harness/strbuf1.c), we can run cbmc on this file
 with
 
-```
+```bash
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf1.c
 ```
 
 and the result is a slew of verification failures including
 
-```
+```bash
 [cache_fifth_char.pointer_dereference.1] line 7 dereference failure: pointer NULL in str->buffer: FAILURE
 [cache_fifth_char.pointer_dereference.7] line 7 dereference failure: pointer NULL in str->buffer[(signed long int)4]: FAILURE
 [cache_fifth_char.pointer_dereference.11] line 7 dereference failure: pointer outside object bounds in str->buffer[(signed long int)4]: FAILURE
@@ -309,9 +307,9 @@ recommend writing predicates that say what well-formed objects of these
 types look like.
 
 In the case of our example, a valid pointer to a string buffer must be
-nonnull, and a valid string buffer must have a buffer that is nonnull.
+nonnull, and a valid string buffer must have a buffer that is non-null.
 
-```
+```c
 bool strbuf_is_valid(strbuf* str) {
   if (str == NULL) return false;
   if (str->buffer == NULL) return false;
@@ -326,7 +324,7 @@ And we can assume that the buffer has at least 5 characters in it.
 In fact, we can prove the this remains true after the function invocation,
 meaning that the function preserves the validity of its input.
 
-```
+```c
 main() {
   size_t len;
   strbuf* str = strbuf_allocate(len);
@@ -344,7 +342,7 @@ main() {
 Pulling all of this together into [strbuf2.c](examples/harness/strbuf2.c),
 we can run CBMC
 
-```
+```bash
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null strbuf2.c
 ```
 
