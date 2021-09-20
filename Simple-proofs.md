@@ -19,26 +19,26 @@ If we run CBMC on the program [int1.c](examples/simple/int1.c)
 
 
 ```
-    #include <assert.h>
+#include <assert.h>
 
-    int main() {
-      int x;
-      assert(x == 0);
-      return 0;
-    }
+int main() {
+  int x;
+  assert(x == 0);
+  return 0;
+}
 ```
 
 with the command
 
 ```
-    cbmc int1.c
+cbmc int1.c
 ```
 
 then CBMC will report an assertion failure with output that includes the lines
 
 ```
-    [main.assertion.1] line 5 assertion x == 0: FAILURE
-    VERIFICATION FAILED
+[main.assertion.1] line 5 assertion x == 0: FAILURE
+VERIFICATION FAILED
 ```
 
 The problem is that `x` is an uninitialized stack variable.  CBMC considered
@@ -53,32 +53,32 @@ path through the code that leads to the assertion failure.  For
 example, the output of the command
 
 ```
-    cbmc --trace int1.c
+cbmc --trace int1.c
 ```
 
 consists of a single step
 
 ```
-    State 24 file int1.c function main line 4 thread 0
-    ----------------------------------------------------
-      x=67108864 (00000100 00000000 00000000 00000000)
+State 24 file int1.c function main line 4 thread 0
+----------------------------------------------------
+  x=67108864 (00000100 00000000 00000000 00000000)
 ```
 that initializes `x` to `67108864`.  If we property initialize `x` to `0` as in the program [int2.c](examples/simple/int2.c)
 
 ```
-    #include <assert.h>
+#include <assert.h>
 
-    int main() {
-      int x = 0;
-      assert(x == 0);
-      return 0;
-    }
+int main() {
+  int x = 0;
+  assert(x == 0);
+  return 0;
+}
 ```
 
 and run CBMC with the command
 
 ```
-    cbmc int2.c
+cbmc int2.c
 ```
 
 then CBMC reports that the verification is successful.
@@ -100,59 +100,59 @@ Sometimes CBMC can figure this out on its own.
 Consider the program [loop1.c](examples/simple/loop1.c)
 
 ```
-    #include<assert.h>
+#include<assert.h>
 
-    int main() {
-      unsigned array[10];
+int main() {
+  unsigned array[10];
 
-      for (int i = 0; i < 10; i++) {
-        array[i] = 0;
-      }
+  for (int i = 0; i < 10; i++) {
+    array[i] = 0;
+  }
 
-      for (int i = 0; i < 10; i++) {
-        assert(array[i] == 0);
-      }
-      return 0;
-    }
+  for (int i = 0; i < 10; i++) {
+    assert(array[i] == 0);
+  }
+  return 0;
+}
 ```
 
 and run CBMC with
 
 ```
-    cbmc loop1.c
+cbmc loop1.c
 ```
 
 and CBMC will print
 
 ```
-    [main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
-    VERIFICATION SUCCESSFUL
+[main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
+VERIFICATION SUCCESSFUL
 ```
 
 Sometimes CBMC needs help.  Consider the program [loop2.c](examples/simple/loop2.c)
 
 ```
-    #include<assert.h>
+#include<assert.h>
 
-    int main() {
-      unsigned bound;
-      unsigned array[bound];
+int main() {
+  unsigned bound;
+  unsigned array[bound];
 
-      for (int i = 0; i < bound; i++) {
-        array[i] = 0;
-      }
+  for (int i = 0; i < bound; i++) {
+    array[i] = 0;
+  }
 
-      for (int i = 0; i < bound; i++) {
-        assert(array[i] == 0);
-      }
-      return 0;
-    }
+  for (int i = 0; i < bound; i++) {
+    assert(array[i] == 0);
+  }
+  return 0;
+}
 ```
 
 and run CBMC with
 
 ```
-    cbmc loop2.c
+cbmc loop2.c
 ```
 
 and CBMC will unwind the first loop forever.  We need to tell CBMC how
@@ -160,15 +160,15 @@ many times to unwind the loops in the program.
 Run CBMC with
 
 ```
-    cbmc --unwind 11 loop2.c
+cbmc --unwind 11 loop2.c
 ```
 
 and CBMC will unwind every loop in the program 10 times (not 11 times!) and
 print
 
 ```
-    [main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
-    VERIFICATION SUCCESSFUL
+[main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
+VERIFICATION SUCCESSFUL
 ```
 
 ## Unrolling loops soundly
@@ -186,26 +186,26 @@ running CBMC with the flag `--unwinding-assertions`.  For example, running
 CBMC on the first program [loop1.c](examples/simple/loop1.c) with
 
 ```
-    cbmc --unwind 11 --unwinding-assertions loop1.c
+cbmc --unwind 11 --unwinding-assertions loop1.c
 ```
 
 succeeds with
 
 ```
-    VERIFICATION SUCCESSFUL
+VERIFICATION SUCCESSFUL
 ```
 
 but running CBMC on the second program [loop2.c](examples/simple/loop2.c) with
 
 ```
-    cbmc --unwind 11 --unwinding-assertions loop2.c
+cbmc --unwind 11 --unwinding-assertions loop2.c
 ```
 
 fails with output that includes
 
 ```
-    [main.unwind.0] line 7 unwinding assertion loop 0: FAILURE
-    VERIFICATION FAILED
+[main.unwind.0] line 7 unwinding assertion loop 0: FAILURE
+VERIFICATION FAILED
 ```
 
 ## Proof assumptions
@@ -220,29 +220,29 @@ We make this assumption with the instrinsic function `__CPROVER_assume`.
 Consider the program [loop2a.c](examples/simple/loop2a.c)
 
 ```
-    #include<assert.h>
+#include<assert.h>
 
-    int main() {
-      unsigned bound;
-      unsigned array[bound];
+int main() {
+  unsigned bound;
+  unsigned array[bound];
 
-      __CPROVER_assume(bound < 11);
+  __CPROVER_assume(bound < 11);
 
-      for (int i = 0; i < bound; i++) {
-        array[i] = 0;
-      }
+  for (int i = 0; i < bound; i++) {
+    array[i] = 0;
+  }
 
-      for (int i = 0; i < bound; i++) {
-        assert(array[i] == 0);
-      }
-      return 0;
-    }
+  for (int i = 0; i < bound; i++) {
+    assert(array[i] == 0);
+  }
+  return 0;
+}
 ```
 
 and run CBMC with the command
 
 ```
-    cbmc --unwind 11 --unwinding-assertions loop2a.c
+cbmc --unwind 11 --unwinding-assertions loop2a.c
 ```
 
 and CBMC reports success.
@@ -298,7 +298,7 @@ With our first program [int1.c](examples/simple/int1.c), we ran CBMC on the
 source file with
 
 ```
-    cbmc int1.goto
+cbmc int1.goto
 ```
 
 We can get the same results by compiling the source file into a goto
@@ -306,6 +306,6 @@ program and running CBMC on that:
 
 
 ```
-    goto-cc -o int1.goto int1.c
-    cbmc int1.goto
+goto-cc -o int1.goto int1.c
+cbmc int1.goto
 ```
