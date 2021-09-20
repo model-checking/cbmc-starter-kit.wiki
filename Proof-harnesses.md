@@ -363,8 +363,7 @@ and rejoice in the successful validation.
 Notice that in our last proof harness, we worked hard to make as
 explicit as possible all of the assumptions required for memory safety
 to hold: The pointer must be a valid pointer to a valid string buffer
-with at least five characters in it.  It is the responsibility of the
+with at least five characters in it. It is the responsibility of the
 programmer to make certain that these assumptions are true when the
-function is called.  If the function is every called in a context
-where one of these assumptions is false, the proof of memory safety
-has no meaning.  All bets are off.
+function is called.  
+All bets are off when the function is called in a weaker context where some of these assumptions are false. The memory safety proof of the function does not hold in that context since the assumptions it is based on do not hold.
