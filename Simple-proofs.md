@@ -63,7 +63,7 @@ State 24 file int1.c function main line 4 thread 0
 ----------------------------------------------------
   x=67108864 (00000100 00000000 00000000 00000000)
 ```
-that initializes `x` to `67108864`.  If we property initialize `x` to `0` as in the program [int2.c](examples/simple/int2.c)
+that initializes `x` to `67108864` (the value of you counter example trace may differ).  If we initialize `x` to `0` as in the program [int2.c](examples/simple/int2.c)
 
 ```
 #include <assert.h>
@@ -92,8 +92,7 @@ own internal steps, only states resulting from steps of our own code.
 ## Unrolling loops
 
 CBMC is a *bounded* model checker for C.  CBMC works
-by unrolling or unwinding the loops in our code. CBMC needs to know
-a bound on the number of times it is expected to unwind any particular
+by unwinding the loops in our code (ie by unrolling/inlining a finite number of iterations of the loop). CBMC needs to know a bound on the number of times it is expected to unwind any particular
 loop in our code.
 
 Sometimes CBMC can figure this out on its own.
