@@ -56,7 +56,7 @@ We write a function contract by annotating the function definition with
 Recall our string buffer example [strbuf2.c](examples/harness/strbuf2.c) from the [preceding section](Proof-harnesses#validating-data)
 with function
 
-```
+```c
 typedef struct { size_t length; char* buffer; } strbuf;
 
 char cache;
@@ -65,7 +65,7 @@ void cache_fifth_char(strbuf* str) { cache = str->buffer[4]; }
 
 and proof harness
 
-```
+```c
 main() {
   size_t len;
   strbuf* str = strbuf_allocate(len);
@@ -90,7 +90,7 @@ Now let's write the function contract for this function.  All we have to
 do is annotate the function definition with requires, ensures, and assigns
 clauses.
 
-```
+```c
 void cache_fifth_char(strbuf* str)
   __CPROVER_requires(strbuf_is_valid(str))
   __CPROVER_requires(str->length > 4)
@@ -105,7 +105,7 @@ void cache_fifth_char(strbuf* str)
 Having done this, we can now simplify the proof harness to doing nothing
 but allocating data
 
-```
+```c
 main() {
   size_t len;
   strbuf* str = strbuf_allocate(len);
@@ -134,7 +134,7 @@ can say with function contracts that are harder to say
 Let's modify the function `cache_fifth_char` to increment a global counter
 and return the character written to the cache.
 
-```
+```c
 char cache;
 int counter;
 
@@ -148,10 +148,10 @@ char cache_fifth_char(strbuf* str)
 
 Now we can add to the function contract the lines
 
-```
-  __CPROVER_ensures(cache == __CPROVER_return_value)
-  __CPROVER_ensures(counter == __CPROVER_old(counter) + 1)
-  __CPROVER_assigns(counter)
+```c
+__CPROVER_ensures(cache == __CPROVER_return_value)
+__CPROVER_ensures(counter == __CPROVER_old(counter) + 1)
+__CPROVER_assigns(counter)
 ```
 
 The first line illustrates how the symbol `__CPROVER_return_value`
@@ -179,7 +179,7 @@ We use the `goto-cc` compiler to produce the goto program as usual,
 but now we use `goto-instrument --enforce-contract cache_fifth_char`
 to instrument the program with contract checking.
 
-```
+```c
 goto-cc -o contract2.goto contract2.c
 goto-instrument --enforce-contract cache_fifth_char contract2.goto proof2.goto
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof2.goto
@@ -195,7 +195,7 @@ calls it.  (Drum roll, please.)
 Let's forget about old proof harnesses and let's rewrite main to
 use `cache_fifth_char` in some way.
 
-```
+```c
 #define LEN 5
 main() {
   strbuf* str = strbuf_allocate(LEN+1);
@@ -222,7 +222,7 @@ this time we call `goto-instrument` with `--replace-call-with-contract` to
 instrument the program to use the function contact in place of the function call.
 We run the following, and...
 
-```
+```bash
 goto-cc -o contract3.goto contract3.c
 goto-instrument --replace-call-with-contract cache_fifth_char contract3.goto proof3.goto
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof3.goto
@@ -239,13 +239,13 @@ and the return value is 'd', and all of that is perfectly consistent with the
 function contract that we actually wrote.
 
 Let's fix this by adding the missing postcondition
-```
-  __CPROVER_ensures(cache == str->buffer[4])
+```c
+__CPROVER_ensures(cache == str->buffer[4])
 ```
 
 to produce [contract3a.c](examples/contract/contract3a.c).  Now running
 
-```
+```bash
 goto-cc -o contract3a.goto contract3a.c
 goto-instrument --replace-call-with-contract cache_fifth_char contract3a.goto proof3a.goto
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof3a.goto
@@ -271,7 +271,7 @@ If we go back to our origintal proof harness for the function contract [contract
 and add the missing postcondition [contract2a.c](examples/contract/contract2a.c), we can prove that
 `cache_fifth_char` satisfies the new function contract with
 
-```
+```bash
 goto-cc -o contract2a.goto contract2a.c
 goto-instrument --enforce-contract cache_fifth_char contract2a.goto proof2a.goto
 cbmc --pointer-check --bounds-check --malloc-may-fail --malloc-fail-null proof2a.goto
