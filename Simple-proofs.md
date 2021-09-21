@@ -18,7 +18,7 @@ that all assertions in our code are true in all such paths.
 If we run CBMC on the program [int1.c](examples/simple/int1.c)
 
 
-```
+```c
 #include <assert.h>
 
 int main() {
@@ -30,13 +30,13 @@ int main() {
 
 with the command
 
-```
+```bash
 cbmc int1.c
 ```
 
 then CBMC will report an assertion failure with output that includes the lines
 
-```
+```bash
 [main.assertion.1] line 5 assertion x == 0: FAILURE
 VERIFICATION FAILED
 ```
@@ -51,20 +51,20 @@ the flag `--trace`. The trace describes one step-by-step
 path through the code that leads to the assertion failure.  For
 example, the output of the command
 
-```
+```bash
 cbmc --trace int1.c
 ```
 
 consists of a single step
 
-```
+```bash
 State 24 file int1.c function main line 4 thread 0
 ----------------------------------------------------
   x=67108864 (00000100 00000000 00000000 00000000)
 ```
 that initializes `x` to `67108864` (the value of you counter example trace may differ).  If we initialize `x` to `0` as in the program [int2.c](examples/simple/int2.c)
 
-```
+```c
 #include <assert.h>
 
 int main() {
@@ -76,7 +76,7 @@ int main() {
 
 and run CBMC with the command
 
-```
+```bash
 cbmc int2.c
 ```
 
@@ -97,7 +97,7 @@ loop in our code.
 Sometimes CBMC can figure this out on its own.
 Consider the program [loop1.c](examples/simple/loop1.c)
 
-```
+```c
 #include<assert.h>
 
 int main() {
@@ -116,20 +116,20 @@ int main() {
 
 and run CBMC with
 
-```
+```bash
 cbmc loop1.c
 ```
 
 and CBMC will print
 
-```
+```bash
 [main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
 VERIFICATION SUCCESSFUL
 ```
 
 Sometimes CBMC needs help.  Consider the program [loop2.c](examples/simple/loop2.c)
 
-```
+```c
 #include<assert.h>
 
 int main() {
@@ -149,7 +149,7 @@ int main() {
 
 and run CBMC with
 
-```
+```bash
 cbmc loop2.c
 ```
 
@@ -157,14 +157,14 @@ and CBMC will unwind the first loop forever.  We need to tell CBMC how
 many times to unwind the loops in the program.
 Run CBMC with
 
-```
+```bash
 cbmc --unwind 11 loop2.c
 ```
 
 and CBMC will unwind every loop in the program 10 times (not 11 times!) and
 print
 
-```
+```bash
 [main.assertion.1] line 11 assertion array[i] == 0: SUCCESS
 VERIFICATION SUCCESSFUL
 ```
@@ -183,25 +183,25 @@ to be true after the specified number of unwindings.  We do this by
 running CBMC with the flag `--unwinding-assertions`.  For example, running
 CBMC on the first program [loop1.c](examples/simple/loop1.c) with
 
-```
+```bash
 cbmc --unwind 11 --unwinding-assertions loop1.c
 ```
 
 succeeds with
 
-```
+```bash
 VERIFICATION SUCCESSFUL
 ```
 
 but running CBMC on the second program [loop2.c](examples/simple/loop2.c) with
 
-```
+```bash
 cbmc --unwind 11 --unwinding-assertions loop2.c
 ```
 
 fails with output that includes
 
-```
+```bash
 [main.unwind.0] line 7 unwinding assertion loop 0: FAILURE
 VERIFICATION FAILED
 ```
@@ -217,7 +217,7 @@ We need to tell CBMC to assume that `bound` is at most 10.
 We make this assumption with the instrinsic function `__CPROVER_assume`.
 Consider the program [loop2a.c](examples/simple/loop2a.c)
 
-```
+```c
 #include<assert.h>
 
 int main() {
@@ -239,7 +239,7 @@ int main() {
 
 and run CBMC with the command
 
-```
+```bash
 cbmc --unwind 11 --unwinding-assertions loop2a.c
 ```
 
@@ -295,7 +295,7 @@ We use `goto-cc` just like we use `gcc`.
 With our first program [int1.c](examples/simple/int1.c), we ran CBMC on the
 source file with
 
-```
+```bash
 cbmc int1.goto
 ```
 
@@ -303,7 +303,7 @@ We can get the same results by compiling the source file into a goto
 program and running CBMC on that:
 
 
-```
+```bash
 goto-cc -o int1.goto int1.c
 cbmc int1.goto
 ```
