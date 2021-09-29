@@ -48,4 +48,3 @@ Download the PIP installation package from the [CBMC Viewer release page](https:
 python3 -m pip install --upgrade cbmc_viewer-*.whl
 ```
 Replace `python3` with `sudo python3` if you run into permission problems.
-```
