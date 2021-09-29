@@ -8,30 +8,44 @@ In this tutorial, we advocate using function contracts instead of stubs in a pro
 
 ## Install the tools
 
-Let's begin by installing the current versions of cbmc and cbmc-viewer following the instructions for MacOS and Ubuntu on the main [tool installation](Installation) page.
+Let's begin by installing the latest versions of cbmc and cbmc-viewer.  What follows are the instructions for MacOS and Ubuntu taken from the main [tool installation](Installation) page.
 
-### Tool dependencies
+### Install dependencies
 
-On MacOS, install the tool dependencies with:
-
-```
-brew install python3 ctags ninja gnuplot graphviz
-sudo python3 -m pip install jinja2 voluptuous
-```
-
-On Ubuntu, install the tool dependencies with:
+On MacOS, install the tool dependencies with
 
 ```
-  sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
-  sudo python3 -m pip install jinja2 voluptuous
+brew install python3 ctags ninja gnuplot graphviz 
+python3 -m pip install --upgrade jinja2 voluptuous
 ```
 
-### CBMC
+On Ubuntu, install the tool dependencies with
+
+```
+sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
+python3 -m pip install --upgrade jinja2 voluptuous
+```
+
+Replace `python3` with `sudo python3` if you run into permission problems.
+
+### Install cbmc
 
 On MacOS, run
 ```
 brew install cbmc
+brew upgrade cbmc
 ```
 
-On Ubuntu, download the Debian pages from the CBMC release page
+On Ubuntu, download the Debian package from the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) and install it with 
+```
+dpkg -i ubuntu-*-cbmc-*-Linux.deb
+```
 
+### Install cbmc-viewer
+
+Download the pip packages from the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) and install it with
+```
+python3 -m pip install --upgrade cbmc_viewer-*.whl
+```
+Replace `python3` with `sudo python3` if you run into permission problems.
+```
