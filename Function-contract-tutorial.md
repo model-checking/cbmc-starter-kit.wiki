@@ -66,3 +66,25 @@ git submodule update --init --checkout --recursive
 pushd tests/cbmc/templates; git checkout master; git pull; popd
 pushd tests/litani; git checkout release; git pull; popd
 ```
+
+## The tutorial problem
+
+In the the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is an example of a large function that calls another function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) at the leaves of its function call graph.  The current memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).  If we look at the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) for this memory safety proof, we notice two things.
+
+First, the proof depends on a bound on the maximum size of the blob containing the certificate:
+```
+MAX_BLOB_SIZE = 10
+DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
+```
+
+Second, the proof depends on stubs for several functions including the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
+```
+PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
+PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
+PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
+PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_whitespace.c
+```
+
+If we look at this [stub for s2n_stuffer_skip_to_char][(https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c), 
+ 
+Let's replace this stub for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) with a function contract.
