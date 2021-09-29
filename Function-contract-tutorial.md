@@ -69,7 +69,7 @@ pushd tests/litani; git checkout release; git pull; popd
 
 ## The tutorial problem
 
-In the the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is an example of a large function that calls another function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) at the leaves of its function call graph.  The current memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).  If we look at the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) for this memory safety proof, we notice two things.
+In the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is an example of a large function that calls another function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) indirectly via other functions.  The current memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).  If we look at the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) for this memory safety proof, we notice two things.
 
 First, the proof depends on a bound on the maximum size of the blob containing the certificate:
 ```
@@ -85,6 +85,50 @@ PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_whitespace.c
 ```
 
-If we look at this [stub for s2n_stuffer_skip_to_char][(https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c), 
- 
-Let's replace this stub for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) with a function contract.
+If we look at this [stub for s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c)
+```
+int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
+{
+    POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
+    return nondet_bool() ? S2N_SUCCESS : S2N_FAILURE;
+}
+```
+we see that it checks that the stuffer is well-formed and return arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
+```
+int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
+{
+    POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
+    while (s2n_stuffer_data_available(stuffer) > 0) {
+        if (stuffer->blob.data[stuffer->read_cursor] == target) {
+            break;
+        }
+        stuffer->read_cursor += 1;
+    }
+    POSIX_POSTCONDITION(s2n_stuffer_validate(stuffer));
+    return S2N_SUCCESS;
+}
+```
+you see that the function checks that the stuffer is well-formed on entry and exit, but it also advances the stuffer's read cursor.  That's something not modeled by the stub.  Let's write a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), and use this function contract in place of the stub in the proof of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
+
+## Function contracts
+
+A function contract has three components
+* *requires clauses* that describe *preconditions* that are required to be true when the function is called (perhaps the function must be called with pointers that are nonnull),
+* *ensures clauses* that describe *postconditions* and are certain to be true when the function returns (perhaps the return value is either NULL or points to a space in a string), and
+* *assigns clauses* the describe the *write set* that is the set of memory locations the function is allowed to modify (and only memory locations in the write set are modified by the function).
+
+When writing requires and ensures clauses, it is convenient to be able to refer to
+* the *return value* for the functions, and
+* the *old value* of a variable, making it easy to refer within a requires or ensures clause both the values of a variable immediately before and after the function invocation.
+
+CBMC provides a collection of `__CPROVER` intrinsic functions to refer to concepts like requires clauses, but the s2n repository uses its own names via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h)
+```
+#    define CONTRACT_REQUIRES(...) __CPROVER_requires(__VA_ARGS__)
+#    define CONTRACT_ENSURES(...) __CPROVER_ensures(__VA_ARGS__)
+#    define CONTRACT_ASSIGNS(...) __CPROVER_assigns(__VA_ARGS__)
+#    define CONTRACT_RETURN_VALUE (__CPROVER_return_value)
+#
+```
+and we will use these names in this tutorial.  For the old value of a variable `x`, we write `__CPROVER_old(x)`.
+
+
