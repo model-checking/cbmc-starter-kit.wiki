@@ -43,7 +43,7 @@ dpkg -i ubuntu-*-cbmc-*-Linux.deb
 
 ### Install cbmc-viewer
 
-Download the pip packages from the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) and install it with
+Download the PIP installation package from the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) and install it with
 ```
 python3 -m pip install --upgrade cbmc_viewer-*.whl
 ```
