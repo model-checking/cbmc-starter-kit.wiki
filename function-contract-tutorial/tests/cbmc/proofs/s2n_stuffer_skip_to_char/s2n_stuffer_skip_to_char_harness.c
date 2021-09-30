@@ -27,6 +27,10 @@ void s2n_stuffer_skip_to_char_harness()
     struct s2n_stuffer *stuffer = cbmc_allocate_s2n_stuffer();
     const char target;
 
+    /* Assume bound on blob size */
+    __CPROVER_assume(
+        S2N_IMPLIES(stuffer != NULL, stuffer->blob.size <= MAX_BLOB_SIZE));
+
     /* Invoke the function */
     s2n_stuffer_skip_to_char(stuffer, target);
 }
