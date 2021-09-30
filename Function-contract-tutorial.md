@@ -311,7 +311,7 @@ Open that file in a browser with
 ```bash
 open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
 ```
-and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`.
+and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem` like
 
 ![Litani status line](function-contract-tutorial/litani-status-bar.png)
 
