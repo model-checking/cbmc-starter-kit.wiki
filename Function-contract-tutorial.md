@@ -6,7 +6,7 @@ We assumes that you have some familiarity with CBMC.  We assume that
 * you have run CBMC before, and 
 * you have written a simple proof harness to prove the memory safety of a simple function.
 
-Outline
+Outline:
 * [Introduction](#Introduction)
 * [Install the tools](#Install-the-tools)
 * [Understanding the problem](#Understanding-the-problem)
@@ -104,7 +104,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
     return nondet_bool() ? S2N_SUCCESS : S2N_FAILURE;
 }
 ```
-we see that it checks that the stuffer is well-formed and return arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
+we see that it checks that the stuffer is well-formed and returns arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
@@ -119,7 +119,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
     return S2N_SUCCESS;
 }
 ```
-you see that the function checks that the stuffer is well-formed on entry and exit, but it also advances the stuffer's read cursor.  That's something not modeled by the stub.  Let's write a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), and use this function contract in place of the stub in the proof of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
+you see that the function checks that the stuffer is well-formed at the top and the bottom, but it also advances the stuffer's read cursor.  That's something not modeled by the stub.  Let's write a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), and use this function contract in place of the stub in the proof of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
 
 ## Function contracts
 
@@ -130,7 +130,7 @@ A function contract has three components
 
 When writing requires and ensures clauses, it is convenient to be able to refer to
 * the *return value* of the function written `__CPROVER_return_value`, and
-* the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in the function's ensures clauses.
+* the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in an ensures clauses.
 
 CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.  
 ```
