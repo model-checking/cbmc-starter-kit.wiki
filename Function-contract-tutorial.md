@@ -133,7 +133,7 @@ A function contract has three components
 
 When writing ensures clauses, it is convenient to be able to refer to
 * the *return value* of the function written `__CPROVER_return_value`, and
-* the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in an ensures clauses.
+* the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation.
 
 CBMC will combine multiple requires clauses in a function contract into a single requires clause.  The same is true for ensures and assigns clauses.  Feel free to break up your requires, ensures, and assigns clauses into small, easy-to-read statements.  
 
