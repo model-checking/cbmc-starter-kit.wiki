@@ -185,11 +185,11 @@ Let's pause a moment to prove memory safety using the function contract:
 * Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile). (Here is a copy of the modified Makefile).
   * Comment out the line that pulls in the stub for `s2n_stuffer_skip_to_char`
     ```
-  PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c  
+    PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c  
     ```
   * Add the line that pulls in the function contract for `s2n_stuffer_skip_to_char`
     ```
-  USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
+    USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
     ```
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
