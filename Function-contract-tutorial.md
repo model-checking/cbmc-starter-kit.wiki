@@ -8,8 +8,8 @@ We assumes that you have some familiarity with CBMC.  We assume that
 
 Outline
 * [Introduction](#Introduction)
-* [Install the tools](#Install the tools)
-* [Understanding the problem](#Understanding the problem)
+* [Install the tools](#Install-the-tools)
+* [Understanding the problem](#Understanding-the-problem)
 * Function contracts
 * Writing a function contract
 * Using a function contract
