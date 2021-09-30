@@ -32,14 +32,14 @@ Let's begin by installing the latest versions of cbmc and cbmc-viewer.  What fol
 
 On MacOS, run
 
-```
+```sh
 brew install python3 ctags ninja gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
 
 On Ubuntu, run
 
-```
+```sh
 sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
@@ -92,7 +92,7 @@ DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
 ```
 
 Second, the proof depends on stubs for several functions including the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
-```
+```c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
@@ -100,7 +100,7 @@ PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_whitespace.c
 ```
 
 If we look at this [stub for s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c)
-```
+```c
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
     POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
@@ -308,3 +308,23 @@ For comparison, here is a copy of the [modified proof harness](function-contract
 ## Let the hackathon begin
 
 We have three functions that need function contract and we have three functions that can use function contracts ...
+
+Mention the need to rename on pull request
+
+s2n_stuffer_skip_to_char (we did)
+s2n_stuffer_skip_expected_char
+s2n_stuffer_read_expected_str
+
+all in stuffer/s2n_stuffer_text.c
+
+s2n_stuffer_certificate_from_pem
+s2n_stuffer_dhparams_from_pem
+s2n_stuffer_private_key_from_pem
+
+Answers are in https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing
+instructions to add to local clone
+add remote/ fetch remote/ checkout
+
+harness and makefiles are in *_with_contracts
+
+
