@@ -186,7 +186,7 @@ Let's pause a moment to prove memory safety using the function contract:
 * Add the line
   ```
   USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
-  ``
+  ```
   to the Makefile just before the last line that sources Makefile.common.  (Here is a copy of the modified Makefile).
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
