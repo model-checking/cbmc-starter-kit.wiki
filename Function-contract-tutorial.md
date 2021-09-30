@@ -303,7 +303,7 @@ Let's pause now to check that the function satisfies its contract.
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
 
-For comparison, here is a copy of the ([modified proof harness](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile).
+For comparison, here is a copy of the [modified proof harness](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile).
 
 ## Let the hackathon begin
 
