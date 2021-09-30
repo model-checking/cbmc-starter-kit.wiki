@@ -10,10 +10,10 @@ Outline
 * [Introduction](#Introduction)
 * [Install the tools](#Install-the-tools)
 * [Understanding the problem](#Understanding-the-problem)
-* Function contracts
-* Writing a function contract
-* Using a function contract
-* Checking a function contract
+* [Function contracts](#Function-contracts)
+* [Writing function contracts](#Writing-function-contracts)
+* [Using function contracts](#Using-function-contracts)
+* [Checking function contracts](#Checking-function-contracts)
 
 ## Introduction 
 
@@ -140,7 +140,7 @@ CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these 
 #define CONTRACT_RETURN_VALUE (__CPROVER_return_value)
 ```
 
-## Writing a function contract
+## Writing function contracts
 
 Let's begin by writing a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
 ```
@@ -173,7 +173,12 @@ Let's modify the source code to include this function contract:
 * Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c)
 * Find the definition of [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above
 
-## Checking a function contract
+## Using function contracts
+
+Now lets use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) in the memory safety of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
+That is, let's replace the stub with the function contract in the proof.
+
+## Checking function contracts
 
 To check that a function satisfies its contract, we need to 
 * write a proof harness, and
@@ -262,11 +267,4 @@ Two comments:
   rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
   open html/index.html
   ```
-
-## Using a function contract
-
-Now lets use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) in the memory safety of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
-That is, let's replace the stub with the function contract in the proof.
-
-
 
