@@ -14,6 +14,7 @@ Outline:
 * [Writing function contracts](#Writing-function-contracts)
 * [Using function contracts](#Using-function-contracts)
 * [Checking function contracts](#Checking-function-contracts)
+* [Let the hackathon begin...](#Let-the-hackathon-begin)
 
 ## Introduction
 
@@ -290,3 +291,7 @@ Let's pause now to check that the function satisfies its contract.
 * Edit the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) to add the line `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char` anywhere before the final line sourcing Makefile.common. ([Here](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) is a copy of the modified Makefile.)
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
+
+## Let the hackathon begin
+
+We have three functions that need function contract and we have three functions that can use function contracts ...
