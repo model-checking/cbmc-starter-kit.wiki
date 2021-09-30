@@ -280,6 +280,8 @@ void s2n_stuffer_skip_to_char_harness()
 
 To prove that the function satisfies its contract, we have to compile our proof harness and the source code into a goto binary as usual, but then we have to instrument the goto binary to check the function contract.  From the command line, we instrument the code with `goto-instrument` and the flag `--enforce-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we append `s2n_stuffer_skip_to_char` to the end of a Makefile variable with `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
 
+BUG: Also need to change `BLOB_SIZE` to `MAX_BLOB_SIZE` and change the loop name from `s2n_stuffer_skip_to_char.1` to `__CPROVER_contracts_original_s2n_stuffer_skip_to_char.1`.
+
 ### Running cbmc
 
 Let's pause now to check that the function satisfies its contract.
