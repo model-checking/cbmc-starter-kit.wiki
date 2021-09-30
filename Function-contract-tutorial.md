@@ -132,7 +132,7 @@ When writing requires and ensures clauses, it is convenient to be able to refer 
 * the *return value* of the function written `__CPROVER_return_value`, and
 * the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in an ensures clauses.
 
-CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.  
+CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.  
 ```
 #define CONTRACT_REQUIRES(...) __CPROVER_requires(__VA_ARGS__)
 #define CONTRACT_ENSURES(...) __CPROVER_ensures(__VA_ARGS__)
@@ -142,7 +142,7 @@ CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these 
 
 ## Writing function contracts
 
-Let's begin by writing a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
+Let's begin by writing a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
@@ -158,7 +158,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 }
 ```
 
-The function checks that the stuffer is valid at the start and end of the function, so validity is a natural thing to check in the requires and ensures clauses for the function.  The function also advances the stuffer's read cursor, so the read cursor is a natural thing to include in the assigns clause.  We annotate a function with its function contract by including the contract between the function declaration and the opening brace.  Our function contract for this function is
+The function checks that the stuffer is valid at the start and end of the function, so validity is a natural thing to check in the function's requires and ensures clauses.  The function also advances the stuffer's read cursor, so the read cursor is a natural thing to include in the function's assigns clause.  We annotate a function with its function contract by including the contract between the function declaration and the opening brace.  Our function contract for this function is
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
   CONTRACT_REQUIRES(s2n_stuffer_validate(stuffer))
@@ -168,10 +168,10 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
  ...
 }
 ```
-Let's modify the source code to include this function contract:
-* Change directory to the source directory [s2n-tls/stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer)
-* Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c)
-* Find the definition of [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above
+Let's pause a moment to modify the source code to include this function contract:
+* Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
+* Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c).
+* Find the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above. (Here is a copy of the modified source file.)
 
 ## Using function contracts
 
