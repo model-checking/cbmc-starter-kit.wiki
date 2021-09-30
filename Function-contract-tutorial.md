@@ -212,7 +212,7 @@ Let's pause a moment to prove memory safety using the function contract:
 
 For comparison, here is a copy of the [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile).
 
-Two comments:
+Two words of advice on debugging:
 * The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like
   ```bash
   Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
