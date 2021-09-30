@@ -210,27 +210,7 @@ Let's pause a moment to prove memory safety using the function contract:
 * Run `make report` to check the proof with cbmc.
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer.
 
-For comparison, here is a copy of the [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile).
-
-Two words of advice on debugging:
-* The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like
-  ```bash
-  Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-  ```
-  Open that file in a browser with
-  ```bash
-  open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-  ```
-  and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`.
-  * If you click on the blue bar on the far right under the column marked "Report," you will see a second copy of the report produced by cbmc-viewer.
-  * If you click on the blue icon on the far left intended to denote a "pipeline," you can see all of the logs produced by the various stages of running `make report`.  In particular, if you encounter any errors (like some step of building the goto binary fails), you can see the log for the failing step and debug what went wrong.
-
-* Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty viewing the files mentioned here in a browser.  One low-tech solution is to use rsync to copy the files to your laptop and open them in a browser on your laptop:
-  ```bash
-  cd /tmp
-  rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
-  open html/index.html
-  ```
+For comparison, here is a copy of the [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile).  We have some [debugging advice](#Debugging-advice) if you encounter problems.
 
 ## Checking function contracts
 
@@ -317,7 +297,32 @@ Let's pause now to check that the function satisfies its contract.
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
 
-For comparison, here is a copy of the [modified proof harness](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile).
+For comparison, here is a copy of the [modified proof harness](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile).  We have some [debugging advice](#Debugging-advice) if you encounter problems.
+
+## Debugging advice
+
+### Using the litani report
+
+The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like
+```bash
+Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+```
+Open that file in a browser with
+```bash
+open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+```
+and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`.
+* If you click on the blue bar on the far right under the column marked "Report," you will see a second copy of the report produced by cbmc-viewer.
+* If you click on the blue icon on the far left intended to denote a "pipeline," you can see all of the logs produced by the various stages of running `make report`.  In particular, if you encounter any errors (like some step of building the goto binary fails), you can see the log for the failing step and debug what went wrong.
+
+### Developing over ssh
+
+If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty viewing the files mentioned here in a browser.  One low-tech solution is to use rsync to copy the files to your laptop and open them in a browser on your laptop:
+```bash
+cd /tmp
+rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
+open html/index.html
+```
 
 ## Let the hackathon begin
 
