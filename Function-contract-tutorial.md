@@ -178,6 +178,37 @@ Let's pause a moment to modify the source code to include this function contract
 Now lets use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) in the memory safety of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
 That is, let's replace the stub with the function contract in the proof.
 
+The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem). In order to use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), we need to build the goto binary as usual linking together the proof harness and the source code.  But we also need to instrument the goto binary to use the function contract in place of the function every time the function is called.  If we do this from the command line, we use `goto-instrument` with the flag `--replace-call-with-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we append the function name to the end of a Makefile variable with `USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
+
+Let's pause a moment to prove memory safety using the function contract:
+* Change directory to the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).
+* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile)
+* Add the line
+  ```
+  USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
+  ``
+  to the Makefile just before the last line that sources Makefile.common.  (Here is a copy of the modified Makefile).
+* Run `make report` to check the proof with cbmc
+* Run `open report/html/index.html` to see the report produced by cbmc-viewer
+
+Two comments:
+* The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like 
+  ```
+  Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+  ```
+  Open that file in a browser with 
+  ```
+  open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+  ```
+  and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`. If you click on the blue bar on the far right under the column marked "Report," you will the the report produced by cbmc-viewer.  If you click on the blue icon on the far left shaped like a "pipeline," you can see all of the logs produced by the various stages of running `make report`.  In particular, if you encounter any errors (like some step of building the goto binary fails), you can see the log for the failing step.
+
+* Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty opening the html files mentioned here.  The easiest thing to do is to use rsync and do
+  ```
+  cd /tmp
+  rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
+  open html/index.html
+  ```
+
 ## Checking function contracts
 
 To check that a function satisfies its contract, we need to 
@@ -249,22 +280,4 @@ Let's check that the function satisfies its contract.
 * Edit the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) to add the line `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char` anywhere before the final line sourcing Makefile.common.
 * Run cbmc with `make report`
 * Open the report with `open report/html/index.html`
-
-Two comments:
-* If you encounter any difficulty (if the build fails), you will see a line of output like 
-  ```
-  Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-  ```
-  Just open that file in a browser with 
-  ```
-  open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-  ```
-  and click on the blue "pipeline" icon on the far let to see the log files and read the error messages.
-
-* Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty opening the html files mentioned here.  The easiest thing to do is to use rsync and do
-  ```
-  cd /tmp
-  rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
-  open html/index.html
-  ```
 
