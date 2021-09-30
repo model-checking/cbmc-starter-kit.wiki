@@ -96,7 +96,6 @@ Second, the proof depends on stubs for several functions including the function 
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
-PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_whitespace.c
 ```
 
 If we look at this [stub for s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c)
@@ -166,7 +165,6 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 The function checks that the stuffer is valid at the start and end of the function, so validity is a natural thing to check in the function's requires and ensures clauses.  The function also advances the stuffer's read cursor, so the read cursor is a natural thing to include in the function's assigns clause.  We annotate a function with its function contract by including the contract between the function declaration and the opening brace.  Our function contract for this function is
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
-  CONTRACT_REQUIRES(stuffer->blob.size <= MAX_BLOB_SIZE)
   CONTRACT_REQUIRES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))
   CONTRACT_ENSURES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))
   CONTRACT_ASSIGNS(stuffer->read_cursor)
@@ -175,9 +173,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 }
 ```
 
-Notice that we've slipped two things into the function contract: 
-* We bound the blob size with `MAX_BLOB_SIZE`. Looking forward to checking this function contract, the function includes [a loop](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L114) that iterates over the blob, and we can't bound the loop unwinding without bounding the blob size.  
-* We wrap `s2n_result_is_ok` around the result of `s2n_stuffer_validate` to interpret the validation result (a struct) as a boolean value.
+Notice that we wrap `s2n_result_is_ok` around the result of `s2n_stuffer_validate` to interpret the validation result (a struct) as a boolean value.
 
 Let's pause a moment to modify the source code to include this function contract:
 * Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
@@ -282,6 +278,10 @@ void s2n_stuffer_skip_to_char_harness()
     /* Non-deterministic inputs. */
     struct s2n_stuffer *stuffer = cbmc_allocate_s2n_stuffer();
     const char target;
+
+    /* Assume bound on blob size */
+    __CPROVER_assume(
+        S2N_IMPLIES(stuffer != NULL, stuffer->blob.size <= MAX_BLOB_SIZE));
 
     /* Invoke the function */
     s2n_stuffer_skip_to_char(stuffer, target);
