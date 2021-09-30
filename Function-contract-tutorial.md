@@ -234,22 +234,23 @@ Let's check that the function satisfies its contract.
 * Run cbmc with `make report`
 * Open the report with `open report/html/index.html`
 
-If you encounter any difficulty (if the build fails), you will see a line of output like 
-```
-Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-```
-Just open that file in a browser with 
-```
-open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
-```
-and click on the blue "pipeline" icon on the far let to see the log files and read the error messages.
+Two comments:
+* If you encounter any difficulty (if the build fails), you will see a line of output like 
+  ```
+  Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+  ```
+  Just open that file in a browser with 
+  ```
+  open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
+  ```
+  and click on the blue "pipeline" icon on the far let to see the log files and read the error messages.
 
-Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty opening the html files mentioned here.  The easiest thing to do is to use rsync and do
-```
-cd /tmp
-rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
-open html/index.html
-```
+* Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty opening the html files mentioned here.  The easiest thing to do is to use rsync and do
+  ```
+  cd /tmp
+  rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
+  open html/index.html
+  ```
 
 ## Using a function contract
 
