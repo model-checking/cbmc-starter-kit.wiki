@@ -182,12 +182,15 @@ The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://
 
 Let's pause a moment to prove memory safety using the function contract:
 * Change directory to the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).
-* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile)
-* Add the line
-  ```
-  USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
-  ```
-  to the Makefile just before the last line that sources Makefile.common.  (Here is a copy of the modified Makefile).
+* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) (Here is a copy of the modified Makefile).
+  * Comment out the line that pulls in the stub for `s2n_stuffer_skip_to_char`
+    ```
+    PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c  
+    ```
+  * Add the line that pulls in the function contract for `s2n_stuffer_skip_to_char`
+    ```
+    USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
+    ```
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
 
