@@ -1,9 +1,9 @@
-This CBMC tutorial will 
-* introduce you to function contracts, and 
-* give you the chance to write, check, and use function contracts on real code.  
+This CBMC tutorial will
+* introduce you to function contracts, and
+* give you the chance to write, check, and use function contracts on real code.
 
-We assumes that you have some familiarity with CBMC.  We assume that 
-* you have run CBMC before, and 
+We assumes that you have some familiarity with CBMC.  We assume that
+* you have run CBMC before, and
 * you have written a simple proof harness to prove the memory safety of a simple function.
 
 Outline:
@@ -15,9 +15,9 @@ Outline:
 * [Using function contracts](#Using-function-contracts)
 * [Checking function contracts](#Checking-function-contracts)
 
-## Introduction 
+## Introduction
 
-This tutorial shows how to use function contracts instead of function stubs in a proof.  We all know that using CBMC to prove the memory safety of a large function can push CBMC to the limit of its capacity.  We often stub out out some of the low-level functions used by the large function to simplify the problem for CBMC.  If the function interacts with the network, for example, we might stub out the `send` and `receive` functions in the network interface: We stub out `send` to return an arbitrary `success` or `failure` return value of the appropriate type, and stub out `receive` to return an arbitrary network packet of the appropriate type.  
+This tutorial shows how to use function contracts instead of function stubs in a proof.  We all know that using CBMC to prove the memory safety of a large function can push CBMC to the limit of its capacity.  We often stub out out some of the low-level functions used by the large function to simplify the problem for CBMC.  If the function interacts with the network, for example, we might stub out the `send` and `receive` functions in the network interface: We stub out `send` to return an arbitrary `success` or `failure` return value of the appropriate type, and stub out `receive` to return an arbitrary network packet of the appropriate type.
 
 Using function stubs in a proof often results in a perfectly acceptable proof. But we must tread carefully if the functions being stubbed out have side effects that can affect memory safety.  For example, suppose the `send` and `receive` functions manipulate a queue of pending packets.  Then the externally observable behavior of the `send` and `receive` functions is more than just the return values modeled by the stubs.
 
@@ -32,7 +32,7 @@ Let's begin by installing the latest versions of cbmc and cbmc-viewer.  What fol
 On MacOS, run
 
 ```
-brew install python3 ctags ninja gnuplot graphviz 
+brew install python3 ctags ninja gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
 
@@ -55,7 +55,7 @@ brew install cbmc
 brew upgrade cbmc
 ```
 
-On Ubuntu, download the Debian package from the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) and run 
+On Ubuntu, download the Debian package from the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) and run
 ```
 dpkg -i ubuntu-*-cbmc-*-Linux.deb
 ```
@@ -73,7 +73,7 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 In this tutorial, we will use the s2n-tls repository for our examples.  Clone the repository with
 
 ```
-git clone https://github.com/aws/s2n-tls.git 
+git clone https://github.com/aws/s2n-tls.git
 cd s2n-tls
 git submodule update --init --checkout --recursive
 pushd tests/cbmc/templates; git checkout master; git pull; popd
@@ -106,7 +106,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
     return nondet_bool() ? S2N_SUCCESS : S2N_FAILURE;
 }
 ```
-we see that it checks that the stuffer is well-formed and returns arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) 
+we see that it checks that the stuffer is well-formed and returns arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111)
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
@@ -134,7 +134,7 @@ When writing requires and ensures clauses, it is convenient to be able to refer 
 * the *return value* of the function written `__CPROVER_return_value`, and
 * the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in an ensures clauses.
 
-CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.  
+CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.
 ```
 #define CONTRACT_REQUIRES(...) __CPROVER_requires(__VA_ARGS__)
 #define CONTRACT_ENSURES(...) __CPROVER_ensures(__VA_ARGS__)
@@ -163,10 +163,10 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 The function checks that the stuffer is valid at the start and end of the function, so validity is a natural thing to check in the function's requires and ensures clauses.  The function also advances the stuffer's read cursor, so the read cursor is a natural thing to include in the function's assigns clause.  We annotate a function with its function contract by including the contract between the function declaration and the opening brace.  Our function contract for this function is
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
-  CONTRACT_REQUIRES(stuffer->blob.size <= MAX_BLOB_SIZE)            
-  CONTRACT_REQUIRES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))            
-  CONTRACT_ENSURES(s2n_result_is_ok(s2n_stuffer_validate(stuffer))) 
-  CONTRACT_ASSIGNS(stuffer->read_cursor)                                    
+  CONTRACT_REQUIRES(stuffer->blob.size <= MAX_BLOB_SIZE)
+  CONTRACT_REQUIRES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))
+  CONTRACT_ENSURES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))
+  CONTRACT_ASSIGNS(stuffer->read_cursor)
 {
  ...
 }
@@ -174,7 +174,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 Let's pause a moment to modify the source code to include this function contract:
 * Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
 * Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c).
-* Find the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above. (Here is a copy of the modified source file.)
+* Find the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above. ([Here](function-contract-tutorial/stuffer/s2n_stuffer_text.c) is a copy of the modified source file.)
 
 ## Using function contracts
 
@@ -185,10 +185,10 @@ The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://
 
 Let's pause a moment to prove memory safety using the function contract:
 * Change directory to the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).
-* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile). (Here is a copy of the modified Makefile).
+* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile). ([Here](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) is a copy of the modified Makefile).
   * Comment out the line that pulls in the stub for `s2n_stuffer_skip_to_char`:
     ```
-    PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c  
+    PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
     ```
   * Add the line that pulls in the function contract for `s2n_stuffer_skip_to_char`:
     ```
@@ -198,16 +198,16 @@ Let's pause a moment to prove memory safety using the function contract:
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer.
 
 Two comments:
-* The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like 
+* The report produced by litani (the build system invoked by `make report` that runs cbmc and cbmc-viewer) is a valuable source of information.  When `make report` is done, you will see a line that looks like
   ```
   Report was rendered at file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
   ```
-  Open that file in a browser with 
+  Open that file in a browser with
   ```
   open file:///var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html/index.html
   ```
-  and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`. 
-  * If you click on the blue bar on the far right under the column marked "Report," you will see a second copy of the report produced by cbmc-viewer.  
+  and you can see the report produced by litani.  In particular, you will see a line for the proof of `s2n_stuffer_certificate_from_pem`.
+  * If you click on the blue bar on the far right under the column marked "Report," you will see a second copy of the report produced by cbmc-viewer.
   * If you click on the blue icon on the far left intended to denote a "pipeline," you can see all of the logs produced by the various stages of running `make report`.  In particular, if you encounter any errors (like some step of building the goto binary fails), you can see the log for the failing step and debug what went wrong.
 
 * Ubuntu users: If you are doing your work on Ubuntu over ssh from your laptop, you may have difficulty viewing the files mentioned here in a browser.  One low-tech solution is to use rsync to copy the files to your laptop and open them in a browser on your laptop:
@@ -259,7 +259,7 @@ void s2n_stuffer_skip_to_char_harness()
 That's a lot to look at, but notice that
 * it begins by allocating a stuffer with unconstrained values,
 * it assumes the stuffer is valid at the start of the harness just like the function contract,
-* it asserts that the stuffer is valid at the end of the harness just like the function contract, 
+* it asserts that the stuffer is valid at the end of the harness just like the function contract,
 * it calls the function, and
 * it defines and checks *a lot* of other stuff that we can ignore in this proof.
 
@@ -282,10 +282,9 @@ To prove that the function satisfies its contract, we have to compile our proof 
 
 ### Running cbmc
 
-Let's pause now to check that the function satisfies its contract. 
+Let's pause now to check that the function satisfies its contract.
 * Change to the proof directory [tests/cbmc/proofs/s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char).
-* Edit the proof harness [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and replace the function `s2n_stuffer_skip_to_char_harness` there with the short `s2n_stuffer_skip_to_char_harness` given above.  (Here is a copy of the modified proof harness.)
-* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) to add the line `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char` anywhere before the final line sourcing Makefile.common. (Here is a copy of the modified Makefile.)
+* Edit the proof harness [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and replace the function `s2n_stuffer_skip_to_char_harness` there with the short `s2n_stuffer_skip_to_char_harness` given above.  ([Here](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) is a copy of the modified proof harness.)
+* Edit the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) to add the line `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char` anywhere before the final line sourcing Makefile.common. ([Here](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) is a copy of the modified Makefile.)
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
-
