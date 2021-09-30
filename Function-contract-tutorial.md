@@ -175,7 +175,7 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 }
 ```
 
-Notice that we've slipped one line into the function contract: We require that the blob size is bounded by `MAX_BLOB_SIZE`.  Using this contract does not require this assumption, but checking this assumption will.  Looking forward, the function includes a loop that iterates over the blob, and we can't bound the loop unwinding without bounding the blob size.
+Notice that we've slipped one line into the function contract: We require that the blob size is bounded by `MAX_BLOB_SIZE`.  Using this contract does not require this assumption, but checking this assumption will.  Looking forward, the function includes a loop that iterates over the blob, and we can't bound the loop unwinding without bounding the blob size.  We've also wrapped the result of `s2n_stuffer_validate` in a function `s2n_result_is_ok` that interprets the validation result as a boolean value.
 
 Let's pause a moment to modify the source code to include this function contract:
 * Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
