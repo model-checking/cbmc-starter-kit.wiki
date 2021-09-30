@@ -327,4 +327,7 @@ add remote/ fetch remote/ checkout
 
 harness and makefiles are in *_with_contracts
 
+Hints:
+Loop unrolling is going to be an issue, max blob size needs to be as high as 25 for some proofs
+
 
