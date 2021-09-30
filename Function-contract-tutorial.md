@@ -250,7 +250,8 @@ void s2n_stuffer_skip_to_char_harness()
 
     /* Operation under verification. */
     if (s2n_stuffer_skip_to_char(stuffer, target) == S2N_SUCCESS) {
-        assert(S2N_IMPLIES(s2n_stuffer_data_available(&old_stuffer) == 0, stuffer->read_cursor == old_stuffer.read_cursor));
+        assert(S2N_IMPLIES(s2n_stuffer_data_available(&old_stuffer) == 0, 
+                           stuffer->read_cursor == old_stuffer.read_cursor));
         if (s2n_stuffer_data_available(stuffer) > 0) {
             assert(stuffer->blob.data[ stuffer->read_cursor ] == target);
             size_t idx;
@@ -279,8 +280,7 @@ void s2n_stuffer_skip_to_char_harness()
     const char target;
 
     /* Assume bound on blob size */
-    __CPROVER_assume(
-        S2N_IMPLIES(stuffer != NULL, stuffer->blob.size <= MAX_BLOB_SIZE));
+    __CPROVER_assume(S2N_IMPLIES(stuffer != NULL, stuffer->blob.size <= MAX_BLOB_SIZE));
 
     /* Invoke the function */
     s2n_stuffer_skip_to_char(stuffer, target);
