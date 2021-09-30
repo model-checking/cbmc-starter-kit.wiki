@@ -187,7 +187,14 @@ For comparison, here is a copy of the [modified source file](function-contract-t
 Now lets use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) in the memory safety of [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163).
 That is, let's replace the stub with the function contract in the proof.
 
-The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem). In order to use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), we need to build the goto binary as usual linking together the proof harness and the source code.  But we also need to instrument the goto binary to use the function contract in place of the function every time the function is called.  If we do this from the command line, we use `goto-instrument` with the flag `--replace-call-with-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we append the function name to the end of a Makefile variable with `USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
+The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem). In order to use the function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111), we need to build the goto binary as usual linking together the proof harness and the source code.  But we also need to instrument the goto binary to use the function contract in place of the function every time the function is called.  If we do this from the command line, we use 
+```bash
+goto-instrument --replace-call-with-contract s2n_stuffer_skip_to_char ...
+```
+The starter kit will do this for us, however, if we set the Makefile variable 
+```make
+USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
+```
 
 Let's pause a moment to prove memory safety using the function contract:
 * Change directory to the proof directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).
@@ -290,7 +297,14 @@ void s2n_stuffer_skip_to_char_harness()
 
 ### The Makefile
 
-To prove that the function satisfies its contract, we have to compile our proof harness and the source code into a goto binary as usual, but then we have to instrument the goto binary to check the function contract.  From the command line, we instrument the code with `goto-instrument` and the flag `--enforce-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we append `s2n_stuffer_skip_to_char` to the end of a Makefile variable with `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
+To prove that the function satisfies its contract, we have to compile our proof harness and the source code into a goto binary as usual, but then we have to instrument the goto binary to check the function contract.  From the command line, we instrument the code with 
+```bash
+goto-instrument --enforce-contract s2n_stuffer_skip_to_char ...
+```  
+The starter kit will do this for us, however, if we set a Makefile variable with 
+```make
+CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
+```
 
 BUG: Also need to change `BLOB_SIZE` to `MAX_BLOB_SIZE` and change the loop name from `s2n_stuffer_skip_to_char.1` to `__CPROVER_contracts_original_s2n_stuffer_skip_to_char.1`.
 
