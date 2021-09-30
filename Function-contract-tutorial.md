@@ -6,6 +6,15 @@ We assumes that you have some familiarity with CBMC.  We assume that
 * you have run CBMC before, and 
 * you have written a simple proof harness to prove the memory safety of a simple function.
 
+Outline
+* [Introduction](#Introduction)
+* [Install the tools](#Install the tools)
+* [Understanding the problem](#Understanding the problem)
+* Function contracts
+* Writing a function contract
+* Using a function contract
+* Checking a function contract
+
 ## Introduction 
 
 This tutorial shows how to use function contracts instead of function stubs in a proof.  We all know that using CBMC to prove the memory safety of a large function can push CBMC to the limit of its capacity.  We often stub out out some of the low-level functions used by the large function to simplify the problem for CBMC.  If the function interacts with the network, for example, we might stub out the `send` and `receive` functions in the network interface: We stub out `send` to return an arbitrary `success` or `failure` return value of the appropriate type, and stub out `receive` to return an arbitrary network packet of the appropriate type.  
@@ -69,7 +78,7 @@ pushd tests/cbmc/templates; git checkout master; git pull; popd
 pushd tests/litani; git checkout release; git pull; popd
 ```
 
-## The tutorial problem
+## Understanding the problem
 
 In the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is an example of a large function that calls another function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) indirectly via other functions.  The current memory safety proof for [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_pem.c#L163) is in the directory [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem).  If we look at the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile) for this memory safety proof, we notice two things.
 
