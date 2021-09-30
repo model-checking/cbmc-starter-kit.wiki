@@ -39,7 +39,7 @@ python3 -m pip install --upgrade jinja2 voluptuous
 
 On Ubuntu, run
 
-```basj
+```bash
 sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
@@ -92,7 +92,7 @@ DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
 ```
 
 Second, the proof depends on stubs for several functions including the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
-```c
+```make
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
