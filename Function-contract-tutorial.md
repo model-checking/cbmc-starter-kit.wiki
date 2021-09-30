@@ -48,7 +48,7 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 
 ### Install cbmc
 
-BUG: Homebrew CBMC does not include all of our patches.
+BUG: Homebrew CBMC will not include all of our patches until 3.40 is released.
 
 On MacOS, run
 ```
@@ -137,10 +137,10 @@ When writing requires and ensures clauses, it is convenient to be able to refer 
 
 CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.
 ```
-#define CONTRACT_REQUIRES(...) __CPROVER_requires(__VA_ARGS__)
-#define CONTRACT_ENSURES(...) __CPROVER_ensures(__VA_ARGS__)
-#define CONTRACT_ASSIGNS(...) __CPROVER_assigns(__VA_ARGS__)
-#define CONTRACT_RETURN_VALUE (__CPROVER_return_value)
+#define CONTRACT_REQUIRES(...)   __CPROVER_requires(__VA_ARGS__)
+#define CONTRACT_ENSURES(...)    __CPROVER_ensures(__VA_ARGS__)
+#define CONTRACT_ASSIGNS(...)    __CPROVER_assigns(__VA_ARGS__)
+#define CONTRACT_RETURN_VALUE   (__CPROVER_return_value)
 ```
 
 ## Writing function contracts
@@ -176,6 +176,8 @@ Let's pause a moment to modify the source code to include this function contract
 * Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
 * Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c).
 * Find the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) and paste the three-line function contract into position as indicated above. ([Here](function-contract-tutorial/stuffer/s2n_stuffer_text.c) is a copy of the modified source file.)
+
+BUG: Need to motivate bound on blob.size, but this is not required until contract checking.
 
 ## Using function contracts
 
