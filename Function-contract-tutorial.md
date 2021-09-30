@@ -131,9 +131,11 @@ A function contract has three components
 * *ensures clauses* that describe *postconditions* and are certain to be true when the function returns (perhaps the return value is either NULL or points to a space in a string) written `__CPROVER_ensures(...)`, and
 * *assigns clauses* the describe the *write set* that is the set of memory locations the function is allowed to modify (and only memory locations in the write set are modified by the function) written `__CPROVER_assigns(...)`.
 
-When writing requires and ensures clauses, it is convenient to be able to refer to
+When writing ensures clauses, it is convenient to be able to refer to
 * the *return value* of the function written `__CPROVER_return_value`, and
 * the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation in an ensures clauses.
+
+CBMC will combine multiple requires clauses in a function contract into a single requires clause.  The same is true for ensures and assigns clauses.  Feel free to break up your requires, ensures, and assigns clauses into small, easy-to-read statements.  
 
 CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.
 ```
