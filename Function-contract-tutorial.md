@@ -32,14 +32,14 @@ Let's begin by installing the latest versions of cbmc and cbmc-viewer.  What fol
 
 On MacOS, run
 
-```sh
+```bash
 brew install python3 ctags ninja gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
 
 On Ubuntu, run
 
-```sh
+```basj
 sudo apt-get install python3 python3-pip ctags ninja-build gnuplot graphviz
 python3 -m pip install --upgrade jinja2 voluptuous
 ```
