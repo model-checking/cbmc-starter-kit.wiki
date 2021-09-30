@@ -174,6 +174,9 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
  ...
 }
 ```
+
+Notice that we've slipped one line into the function contract: We require that the blob size is bounded by `MAX_BLOB_SIZE`.  Using this contract does not require this assumption, but checking this assumption will.  Looking forward, the function includes a loop that iterates over the blob, and we can't bound the loop unwinding without bounding the blob size.
+
 Let's pause a moment to modify the source code to include this function contract:
 * Change directory to the source directory [stuffer](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer).
 * Edit the source file [s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/stuffer/s2n_stuffer_text.c).
@@ -262,7 +265,7 @@ void s2n_stuffer_skip_to_char_harness()
 ```
 
 That's a lot to look at, but notice that
-* it begins by allocating a stuffer with unconstrained values,
+* it begins by allocating a stuffer with unconstrained values, but with blob size bounded by BLOB_SIZE,
 * it assumes the stuffer is valid at the start of the harness just like the function contract,
 * it asserts that the stuffer is valid at the end of the harness just like the function contract,
 * it calls the function, and
