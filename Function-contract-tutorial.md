@@ -163,9 +163,10 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 The function checks that the stuffer is valid at the start and end of the function, so validity is a natural thing to check in the function's requires and ensures clauses.  The function also advances the stuffer's read cursor, so the read cursor is a natural thing to include in the function's assigns clause.  We annotate a function with its function contract by including the contract between the function declaration and the opening brace.  Our function contract for this function is
 ```
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
-  CONTRACT_REQUIRES(s2n_stuffer_validate(stuffer))
-  CONTRACT_ENSURES(s2n_stuffer_validate(stuffer))
-  CONTRACT_ASSIGNS(stuffer->read_cursor)
+  CONTRACT_REQUIRES(stuffer->blob.size <= MAX_BLOB_SIZE)            
+  CONTRACT_REQUIRES(s2n_result_is_ok(s2n_stuffer_validate(stuffer)))            
+  CONTRACT_ENSURES(s2n_result_is_ok(s2n_stuffer_validate(stuffer))) 
+  CONTRACT_ASSIGNS(stuffer->read_cursor)                                    
 {
  ...
 }
