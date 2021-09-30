@@ -219,7 +219,7 @@ Now let's check that [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/b
 
 ### The proof harness
 
-The original memory safety proof for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char).  The original proof harness [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c):
+The original memory safety proof for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char).  The original proof harness is [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c):
 ```
 void s2n_stuffer_skip_to_char_harness()
 {
@@ -257,7 +257,7 @@ That's a lot to look at, but notice that
 * it calls the function, and
 * it defines and checks *a lot* of other stuff that we can ignore in this proof.
 
-All we want to do is check that [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) satisfies its function contract, so all the proof harness needs to do is allocated the stuffer and call the function:
+All we want to do is check that [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) satisfies its function contract, so all the proof harness needs to do is allocate the stuffer and call the function:
 ```
 void s2n_stuffer_skip_to_char_harness()
 {
@@ -272,13 +272,13 @@ void s2n_stuffer_skip_to_char_harness()
 
 ### The Makefile
 
-To prove that the function satisfies its contract, we have to compile our proof harness and the source code into a goto binary as usual, but then we have to instrument the goto binary to do the checking.  From the command line, we instrument the code with `goto-instrument` and the flag `--enforce-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we set the Makefile variable `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
+To prove that the function satisfies its contract, we have to compile our proof harness and the source code into a goto binary as usual, but then we have to instrument the goto binary to check the function contract.  From the command line, we instrument the code with `goto-instrument` and the flag `--enforce-contract s2n_stuffer_skip_to_char`.  The starter kit will do this for us, however, if we append `s2n_stuffer_skip_to_char` to the end of a Makefile variable with `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char`.
 
 ### Running cbmc
 
 Let's pause now to check that the function satisfies its contract. 
 * Change to the proof directory [tests/cbmc/proofs/s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/tree/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char).
-* Edit the proof harness [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and replace the function `s2n_stuffer_skip_to_char_harness` definition with the short definition given above.  (Here is a copy of the modified proof harness.)
+* Edit the proof harness [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and replace the function `s2n_stuffer_skip_to_char_harness` there with the short `s2n_stuffer_skip_to_char_harness` given above.  (Here is a copy of the modified proof harness.)
 * Edit the [Makefile](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile) to add the line `CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char` anywhere before the final line sourcing Makefile.common. (Here is a copy of the modified Makefile.)
 * Run `make report` to check the proof with cbmc
 * Run `open report/html/index.html` to see the report produced by cbmc-viewer
