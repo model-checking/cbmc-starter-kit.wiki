@@ -191,7 +191,7 @@ The original memory safety proof for [s2n_stuffer_certificate_from_pem](https://
 ```bash
 goto-instrument --replace-call-with-contract s2n_stuffer_skip_to_char ...
 ```
-The starter kit will do this for us, however, if we set the Makefile variable 
+The starter kit will do this for us, however, if we set a Makefile variable to the list of function contracts to use
 ```make
 USE_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
 ```
@@ -301,7 +301,7 @@ To prove that the function satisfies its contract, we have to compile our proof 
 ```bash
 goto-instrument --enforce-contract s2n_stuffer_skip_to_char ...
 ```  
-The starter kit will do this for us, however, if we set a Makefile variable with 
+The starter kit will do this for us, however, if we set a Makefile variable to the list of function contracts to check 
 ```make
 CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
 ```
