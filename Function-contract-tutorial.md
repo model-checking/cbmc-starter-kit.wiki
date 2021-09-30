@@ -47,6 +47,8 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 
 ### Install cbmc
 
+BUG: Homebrew CBMC does not include all of our patches.
+
 On MacOS, run
 ```
 brew install cbmc
