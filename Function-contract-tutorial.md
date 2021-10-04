@@ -371,3 +371,10 @@ rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/
 open html/index.html
 ```
 
+## Documentation
+
+For more information, see our documentation:
+
+* [Contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts.md)
+  * [Function contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-functions.md)
+  * [Loop contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-loops.md)
