@@ -298,7 +298,7 @@ The starter kit will do this for us, however, if we set a Makefile variable to t
 CHECK_FUNCTION_CONTRACTS += s2n_stuffer_skip_to_char
 ```
 
-BUG: Also need to change `BLOB_SIZE` to `MAX_BLOB_SIZE` and change the loop name from `s2n_stuffer_skip_to_char.1` to `__CPROVER_contracts_original_s2n_stuffer_skip_to_char.1`.
+One issue is that checking contracts changes the names of loops in the function being checked.  You will have to change the loop name from `s2n_stuffer_skip_to_char.1` to `__CPROVER_contracts_original_s2n_stuffer_skip_to_char.1` in the unwinding statement in the Makefile.
 
 ### Running cbmc
 
