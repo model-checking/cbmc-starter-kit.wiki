@@ -46,9 +46,7 @@ python3 -m pip install --upgrade jinja2 voluptuous
 
 Replace `python3` with `sudo python3` if you run into permission problems.
 
-### Install cbmc
-
-BUG: Homebrew CBMC will not include all of our patches until 3.40 is released.
+### Install cbmc 5.41
 
 On MacOS, run
 ```bash
@@ -65,7 +63,7 @@ Note: It is easy to build cbmc locally if you want to do that (3 minutes on Appl
 ```
 git clone https://github.com/diffblue/cbmc.git
 cd cbmc
-git checkout cbmc-3.41
+git checkout cbmc-5.41
 git submodule update --init --checkout -recursive
 cmake -S. -B build -G Ninja -DWITH_JBMC=OFF
 cd build
