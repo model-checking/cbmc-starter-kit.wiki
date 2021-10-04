@@ -61,6 +61,18 @@ On Ubuntu, download the Debian package from the [CBMC release page](https://gith
 dpkg -i ubuntu-*-cbmc-*-Linux.deb
 ```
 
+Note: It is easy to build cbmc locally if you want to do that (3 minutes on Apple M1):
+```
+git clone https://github.com/diffblue/cbmc.git
+cd cbmc
+git checkout cbmc-3.41
+git submodule update --init --checkout -recursive
+cmake -S. -B build -G Ninja -DWITH_JBMC=OFF
+cd build
+ninja
+export PATH=$(pwd)/bin:$PATH
+```
+
 ### Install cbmc-viewer
 
 Download the PIP installation package from the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) and run
