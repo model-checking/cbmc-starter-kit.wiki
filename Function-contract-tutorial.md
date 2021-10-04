@@ -308,6 +308,43 @@ Let's pause now to check that the function satisfies its contract.
 
 For comparison, here is a copy of the [modified proof harness](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c) and [modified Makefile](function-contract-tutorial/tests/cbmc/proofs/s2n_stuffer_skip_to_char/Makefile).  We have some [debugging advice](#Debugging-advice) if you encounter problems.
 
+## Let the hackathon begin
+
+Now you do it!
+
+We have three high level functions all in [stuffer/s2n_stuffer_pem.c](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_pem.c)
+
+* [s2n_stuffer_certificate_from_pem](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_pem.c#L163)
+* [s2n_stuffer_dhparams_from_pem](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_pem.c#L168)
+* [s2n_stuffer_private_key_from_pem](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_pem.c#L128)
+
+that call three low level functions all in [stuffer/s2n_stuffer_text.c](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c)
+
+* [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111)
+* [s2n_stuffer_skip_expected_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L125)
+* [s2n_stuffer_read_expected_str](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L66)
+
+What we have done is choose one high-level function and one low-level function
+and
+
+* written a function contract for the low-level function,
+* used the contract to prove memory safety of the high-level function, and
+* check that the low level function satisfies the contract.
+
+Now you do it!  Choose a different combination of high-level and low-level
+functions and do the same thing.
+
+If you get stuck, the answers are in the [contracts-testing](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing) branch of this [private repository](https://github.com/awslabs/private-s2n-cbmc)
+
+* [stuffer/s2n_stuffer_text.c
+](https://github.com/awslabs/private-s2n-cbmc/blob/contracts-testing/stuffer/s2n_stuffer_text.c)
+* [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts)
+
 ## Debugging advice
 
 ### Using the litani report
@@ -333,43 +370,4 @@ cd /tmp
 rsync -r -L ubuntu:/var/folders/bf/ylpsb9dx7fd59fx48bh2c1h00000gs/T/litani/runs/latest/html .
 open html/index.html
 ```
-
-## Let the hackathon begin
-
-Now you do it!
-
-We have three high level functions
-
-* s2n_stuffer_certificate_from_pem
-* s2n_stuffer_dhparams_from_pem
-* s2n_stuffer_private_key_from_pem
-
-that call three low level functions all in stuffer/s2n_stuffer_text.c
-
-* s2n_stuffer_skip_to_char 
-* s2n_stuffer_skip_expected_char
-* s2n_stuffer_read_expected_str
-
-What we have done is choose one high-level function and one low-level function
-and
-
-* written a function contract for the low-level function,
-* used the contract to prove memory safety of the high-level function, and
-* check that the low level function satisfies the contract.
-
-Now you do it!  Choose a different combination of high-level and low-level
-functions and do the same thing.
-
-If you get stuck, the answers are in the [contracts-testing](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing) branch of this [private repository](https://github.com/awslabs/private-s2n-cbmc)
-
-* [stuffer/s2n_stuffer_text.c
-](https://github.com/awslabs/private-s2n-cbmc/blob/contracts-testing/stuffer/s2n_stuffer_text.c)
-* [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts)
-* [tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts)
-* [tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts)
-* [tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts)
-* [tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts)
-* [tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts)
-
-
 
