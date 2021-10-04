@@ -360,7 +360,7 @@ and
 Now you do it!  Choose a different combination of high-level and low-level
 functions and do the same thing.
 
-If you get stuck, the answers are in the contracts-testing branch of this private repository
+If you get stuck, the answers are in the [contracts-testing](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing) branch of this [private repository](https://github.com/awslabs/private-s2n-cbmc)
 
 * [stuffer/s2n_stuffer_text.c
 ](https://github.com/awslabs/private-s2n-cbmc/blob/contracts-testing/stuffer/s2n_stuffer_text.c)
