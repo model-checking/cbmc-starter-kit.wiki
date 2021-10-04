@@ -380,4 +380,8 @@ For more information, see our documentation:
 
 * [Contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts.md)
   * [Function contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-functions.md)
+    * [Requires and ensures clauses](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-requires-and-ensures.md)
+    * [Assigns clauses](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-assigns.md)
+    * [History variables](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-history-variables.md)
+    * [Quantifiers](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-quantifiers.md)
   * [Loop contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-loops.md)
