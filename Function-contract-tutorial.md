@@ -385,3 +385,5 @@ For more information, see our documentation:
     * [History variables](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-history-variables.md)
     * [Quantifiers](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-quantifiers.md)
   * [Loop contracts](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/contracts-loops.md)
+
+The work on requires, ensures, and assigns clauses are fairly mature.  The other work is still a work in progress.  Please contact us if you find yourself needing this functionality.
