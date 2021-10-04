@@ -85,7 +85,7 @@ In this tutorial, we will use the s2n-tls repository for our examples.  Clone th
 
 ```bash
 git clone https://github.com/feliperodri/s2n.git
-cd s2n-tls
+cd s2n
 git checkout tutorial
 git submodule update --init --checkout --recursive
 ```
