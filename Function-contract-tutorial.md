@@ -336,27 +336,40 @@ open html/index.html
 
 ## Let the hackathon begin
 
-We have three functions that need function contract and we have three functions that can use function contracts ...
+Now you do it!
 
-Mention the need to rename on pull request
+We have three high level functions
 
-s2n_stuffer_skip_to_char (we did)
-s2n_stuffer_skip_expected_char
-s2n_stuffer_read_expected_str
+* s2n_stuffer_certificate_from_pem
+* s2n_stuffer_dhparams_from_pem
+* s2n_stuffer_private_key_from_pem
 
-all in stuffer/s2n_stuffer_text.c
+that call three low level functions all in stuffer/s2n_stuffer_text.c
 
-s2n_stuffer_certificate_from_pem
-s2n_stuffer_dhparams_from_pem
-s2n_stuffer_private_key_from_pem
+* s2n_stuffer_skip_to_char 
+* s2n_stuffer_skip_expected_char
+* s2n_stuffer_read_expected_str
 
-Answers are in https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing
-instructions to add to local clone
-add remote/ fetch remote/ checkout
+What we have done is choose one high-level function and one low-level function
+and
 
-harness and makefiles are in *_with_contracts
+* written a function contract for the low-level function,
+* used the contract to prove memory safety of the high-level function, and
+* check that the low level function satisfies the contract.
 
-Hints:
-Loop unrolling is going to be an issue, max blob size needs to be as high as 25 for some proofs
+Now you do it!  Choose a different combination of high-level and low-level
+functions and do the same thing.
+
+If you get stuck, the answers are in the contracts-testing branch of this private repository
+
+* [stuffer/s2n_stuffer_text.c
+](https://github.com/awslabs/private-s2n-cbmc/blob/contracts-testing/stuffer/s2n_stuffer_text.c)
+* [tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_certificate_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_dhparams_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_private_key_from_pem_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_to_char_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_skip_expected_char_with_contracts)
+* [tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts](https://github.com/awslabs/private-s2n-cbmc/tree/contracts-testing/tests/cbmc/proofs/s2n_stuffer_read_expected_str_with_contracts)
+
 
 
