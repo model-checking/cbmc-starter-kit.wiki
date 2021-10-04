@@ -144,7 +144,7 @@ When writing ensures clauses, it is convenient to be able to refer to
 * the *old value* of a variable `x` written `__CPROVER_old(x)`, making it easy to refer to the value of the variable immediately before and after the function invocation.
 
 When writing assigns clauses, it is convenient to be able to refer to
-* not just a pointer value `ptr` but the entire object that `ptr` points two written `__CPROVER_POINTER_OBJECTS(ptr)`
+* not just a pointer value `ptr` but the entire object that `ptr` points two written `__CPROVER_POINTER_OBJECT(ptr)`
 
 CBMC will combine multiple requires clauses in a function contract into a single requires clause.  The same is true for ensures and assigns clauses.  Feel free to break up your requires, ensures, and assigns clauses into small, easy-to-read statements.  
 
