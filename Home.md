@@ -3,12 +3,12 @@ The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded
 * [Installation](Installation) of CBMC and CBMC viewer
 * [CBMC starter kit](CBMC-starter-kit) manual
   * [Installation](CBMC-starter-kit-installation) of the starter kit
-        * [setup.py](CBMC-starter-kit-setup-script)
-        * [setup-proof.py](CBMC-starter-kit-setup-proof-script)
-        * [Makefile.common](CBMC-starter-kit-makefile-common)
-        * [Makefile-project-defines](CBMC-starter-kit-makefile-project-defines)
-        * [Makefile-project-targets](CBMC-starter-kit-makefile-project-targets)
-        * [litani manual](https://awslabs.github.io/aws-build-accumulator)
+    * [setup.py](CBMC-starter-kit-setup-script)
+    * [setup-proof.py](CBMC-starter-kit-setup-proof-script)
+    * [Makefile.common](CBMC-starter-kit-makefile-common)
+    * [Makefile-project-defines](CBMC-starter-kit-makefile-project-defines)
+    * [Makefile-project-targets](CBMC-starter-kit-makefile-project-targets)
+    * [litani manual](https://awslabs.github.io/aws-build-accumulator)
   * [Writing proofs](CBMC-starter-kit-writing-proofs) with the starter kit
     * [Makefile](CBMC-starter-kit-makefile)
         * [Proof harness](CBMC-starter-kit-harness)
@@ -18,6 +18,7 @@ The [C Bounded Model Checker](https://www.cprover.org/cbmc/) (CBMC) is a bounded
   * [Simple proofs](Simple-proofs)
   * [Proof harnesses](Proof-harnesses)
   * [Function contracts](Function-contracts)
+  * [Function contract tutorial](Function-contract-tutorial)
 * CBMC training
   * [Plan your proof](Plan-your-proof): How organize your proof, estimate the effort involved, and estimate the return on investment
   * [Write a good proof](Write-a-good-proof): What does a good proof look like?
