@@ -86,11 +86,10 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 In this tutorial, we will use the s2n-tls repository for our examples.  Clone the repository with
 
 ```bash
-git clone https://github.com/aws/s2n-tls.git
+git clone https://github.com/feliperodri/s2n.git
 cd s2n-tls
+git checkout tutorial
 git submodule update --init --checkout --recursive
-pushd tests/cbmc/templates; git checkout master; git pull; popd
-pushd tests/litani; git checkout release; git pull; popd
 ```
 
 ## Understanding the problem
