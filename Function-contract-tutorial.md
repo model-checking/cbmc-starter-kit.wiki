@@ -15,6 +15,8 @@ Outline:
 * [Using function contracts](#Using-function-contracts)
 * [Checking function contracts](#Checking-function-contracts)
 * [Let the hackathon begin...](#Let-the-hackathon-begin)
+* [Debugging advice](#Debugging-advice)
+* [Documentation](#Documentation)
 
 ## Introduction
 
