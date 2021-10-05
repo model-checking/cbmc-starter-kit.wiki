@@ -53,7 +53,6 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 On MacOS, run
 ```bash
 brew install cbmc
-brew upgrade cbmc
 ```
 
 On Ubuntu, follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) or run
