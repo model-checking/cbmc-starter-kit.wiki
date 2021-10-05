@@ -72,9 +72,8 @@ Replace `python3` with `sudo python3` if you run into permission problems.
 In this tutorial, we will use the s2n-tls repository for our examples.  Clone the repository with
 
 ```bash
-git clone https://github.com/feliperodri/s2n.git
-cd s2n
-git checkout tutorial
+git clone https://github.com/aws/s2n-tls.git
+cd s2n-tls
 git submodule update --init --checkout --recursive
 ```
 
