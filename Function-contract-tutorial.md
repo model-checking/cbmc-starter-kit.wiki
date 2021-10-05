@@ -91,12 +91,16 @@ In the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_s
 
 First, the proof depends on a bound on the maximum size of the blob containing the certificate:
 ```make
+# tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
+
 MAX_BLOB_SIZE = 10
 DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
 ```
 
 Second, the proof depends on stubs for several functions including the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
 ```make
+# tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
+
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
@@ -104,6 +108,8 @@ PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
 
 If we look at this [stub for s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c)
 ```c
+/* tests/cbmc/stubs/s2n_stuffer_skip_to_char.c */
+
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
     POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
