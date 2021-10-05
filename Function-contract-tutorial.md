@@ -54,16 +54,23 @@ brew install cbmc
 brew upgrade cbmc
 ```
 
-On Ubuntu, download the Debian package from the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) and run
+On Ubuntu, follow the instructions on the [CBMC release page](https://github.com/diffblue/cbmc/releases/latest) or run
 ```bash
-dpkg -i ubuntu-*-cbmc-*-Linux.deb
+UBUNTU=$(lsb_release --short --release)
+CBMC_REL="https://api.github.com/repos/diffblue/cbmc/releases/latest"
+CBMC_URL=$(curl --silent ${CBMC_REL} | grep browser_download_url | grep ubuntu-${UBUNTU} | sed 's/.*"\(.*\)"/\1/')
+curl --silent -LO ${CBMC_URL}
+sudo dpkg -i $(basename ${CBMC_URL})
 ```
 
 ### Install cbmc-viewer
 
-Download the PIP installation package from the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) and run
+Follow the instructions on the [CBMC Viewer release page](https://github.com/awslabs/aws-viewer-for-cbmc/releases/latest) or run
 ```bash
-python3 -m pip install --upgrade cbmc_viewer-*.whl
+VIEWER_REL="https://api.github.com/repos/awslabs/aws-viewer-for-cbmc/releases/latest"
+VIEWER_URL=$(curl --silent ${VIEWER_REL} | grep browser_download_url | sed 's/.*"\(.*\)"/\1/')
+curl --silent -LO ${VIEWER_URL}
+python3 -m pip install $(basename ${VIEWER_URL})
 ```
 Replace `python3` with `sudo python3` if you run into permission problems.
 
