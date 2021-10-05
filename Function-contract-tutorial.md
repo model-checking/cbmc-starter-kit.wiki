@@ -91,7 +91,7 @@ In the [s2n-tls](https://github.com/aws/s2n-tls) repository, the function [s2n_s
 
 First, the proof depends on a bound on the maximum size of the blob containing the certificate:
 ```make
-# tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
+# From tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
 
 MAX_BLOB_SIZE = 10
 DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
@@ -99,7 +99,7 @@ DEFINES += -DMAX_BLOB_SIZE=$(MAX_BLOB_SIZE)
 
 Second, the proof depends on stubs for several functions including the function [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
 ```make
-# tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
+# From tests/cbmc/proofs/s2n_stuffer_certificate_from_pem/Makefile
 
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_read_expected_str.c
 PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_expected_char.c
@@ -108,7 +108,7 @@ PROOF_SOURCES += $(PROOF_STUB)/s2n_stuffer_skip_to_char.c
 
 If we look at this [stub for s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/fe8df74ddafb712d3141056107db7228b19b6ef7/tests/cbmc/stubs/s2n_stuffer_skip_to_char.c)
 ```c
-/* tests/cbmc/stubs/s2n_stuffer_skip_to_char.c */
+/* From tests/cbmc/stubs/s2n_stuffer_skip_to_char.c */
 
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
@@ -118,6 +118,8 @@ int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 ```
 we see that it checks that the stuffer is well-formed and returns arbitrarily either success or failure. You can't get much stubbier than that!  If you look at the [implementation of s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111)
 ```c
+/* From stuffer/s2n_stuffer_text.c */
+
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
     POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
@@ -151,6 +153,8 @@ CBMC will combine multiple requires clauses in a function contract into a single
 
 CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these concepts, as mentioned above, but the s2n repository uses its own names for some of them via a set of [preprocessor macros](https://github.com/aws/s2n-tls/blob/6de5de43f4def520c6e06d8a50681d01837cc640/utils/s2n_ensure.h) and we will use these names in this tutorial.
 ```c
+/* From utils/s2n_ensure.h */
+
 #define CONTRACT_REQUIRES(...)   __CPROVER_requires(__VA_ARGS__)
 #define CONTRACT_ENSURES(...)    __CPROVER_ensures(__VA_ARGS__)
 #define CONTRACT_ASSIGNS(...)    __CPROVER_assigns(__VA_ARGS__)
@@ -161,6 +165,8 @@ CBMC provides a collection of `__CPROVER` intrinsic functions to refer to these 
 
 Let's begin by writing a function contract for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111):
 ```c
+/* From stuffer/s2n_stuffer_text.c */
+
 int s2n_stuffer_skip_to_char(struct s2n_stuffer *stuffer, const char target)
 {
     POSIX_PRECONDITION(s2n_stuffer_validate(stuffer));
@@ -235,6 +241,8 @@ Now let's check that [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/b
 
 The original memory safety proof for [s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/blob/c36453d472a639e18c91dd157d064f8be3200c72/stuffer/s2n_stuffer_text.c#L111) is in the proof directory [tests/cbmc/proofs/s2n_stuffer_skip_to_char](https://github.com/aws/s2n-tls/tree/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char).  The original proof harness is [s2n_stuffer_skip_to_char_harness.c](https://github.com/aws/s2n-tls/blob/main/tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c):
 ```c
+/* From tests/cbmc/proofs/s2n_stuffer_skip_to_char/s2n_stuffer_skip_to_char_harness.c */
+
 void s2n_stuffer_skip_to_char_harness()
 {
     /* Non-deterministic inputs. */
